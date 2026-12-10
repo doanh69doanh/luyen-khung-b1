@@ -1,0 +1,319 @@
+{
+ "note": "Phương pháp: học 1 khung đoạn văn dùng cho mọi đề Viết Part 3 và Nói Part 2; email viết theo công thức. Tên người viết: Doanh.",
+ "paragraph": {
+  "template": "[TOPIC] is very important to me. There are three main reasons why I like it. First of all, [TOPIC_LOWER] is very useful. It helps me learn a lot of new things, and I can improve my knowledge and skills every day. Secondly, it helps me relax and reduce stress. After a long day of studying, I feel tired, but [TOPIC_LOWER] makes me feel happy and comfortable. Finally, it helps me connect with other people. I can share happy moments with my friends and my family, so we become closer. [EXAMPLE] In conclusion, [TOPIC_LOWER] is not only useful but also very meaningful to me. I think everyone should try it, and I will always love it.",
+  "mnemonic": "HỌC – NGHỈ – NGƯỜI (useful/learn → relax/reduce stress → friends/family)",
+  "keyPhrases": [
+   "is very important to me",
+   "There are three main reasons",
+   "First of all",
+   "is very useful",
+   "learn a lot of new things",
+   "Secondly",
+   "relax and reduce stress",
+   "Finally",
+   "connect with other people",
+   "friends and my family",
+   "In conclusion",
+   "not only useful but also very meaningful"
+  ],
+  "minWords": 120,
+  "speakingOpening": "I'd like to talk about [TOPIC_LOWER].",
+  "speakingClosing": "That's all. Thank you.",
+  "topics": [
+   {
+    "id": 1,
+    "keyword": "healthy",
+    "writingPrompt": "Write a paragraph about how to stay healthy and keep fit.",
+    "speakingPrompt": "Talk about some ways to stay healthy and keep fit. You should talk about: what kind of food and drinks we should eat; what some good exercises are; what a good sleeping habit is; how to improve our mental health.",
+    "useCustom": true,
+    "custom": "Staying healthy is very important to everyone. There are three main ways to stay healthy and keep fit. First of all, we should eat healthy food. We should eat a lot of vegetables and fruit, drink a lot of water and not eat too much fast food. Secondly, we should do exercise every day. For example, we can go jogging or play badminton with our friends. It helps us relax and reduce stress. Finally, we should sleep well. We should go to bed early and sleep seven to eight hours a night. In conclusion, if we eat well, do exercise and sleep well, we will be healthy and happy.",
+    "speakingExtra": "To improve our mental health, we can talk with friends or listen to music."
+   },
+   {
+    "id": 2,
+    "keyword": "achievement",
+    "writingPrompt": "Write a paragraph about an achievement in your life. It could be in sport, education, work or your personal life.",
+    "speakingPrompt": "Describe something you have achieved and you are proud of. You should mention: what you have achieved; when you achieved it; what you did to achieve it; and explain why you are proud of this achievement.",
+    "useCustom": true,
+    "custom": "Passing the university entrance exam is my greatest achievement. There are three main reasons why I am proud of it. First of all, it was very useful. I learned how to study hard and I improved my knowledge every day. Secondly, it helped me feel happy and confident. Before the exam I was very stressed, but now I feel relaxed. Finally, it made my family very happy. My parents were very proud of me, and my friends also congratulated me. In conclusion, passing this exam is not only useful but also very meaningful to me, and I will always remember it.",
+    "speakingExtra": "I achieved it when I was 18."
+   },
+   {
+    "id": 3,
+    "keyword": "book",
+    "topic": "Reading \"Harry Potter\"",
+    "example": "For example, I love Harry's bravery and his friends' loyalty.",
+    "speakingExtra": "It is a fantasy novel. It is about a boy who learns that he is a wizard.",
+    "speakingPrompt": "Describe a book you have recently read and enjoyed. You should say: what kind of book it is; what it is about; why you enjoy reading it.",
+    "writingPrompt": "Write a paragraph about a book you've recently read and enjoyed."
+   },
+   {
+    "id": 4,
+    "keyword": "sport",
+    "topic": "Playing badminton",
+    "example": "For example, I play badminton with my friends every weekend.",
+    "speakingExtra": "I play it three times a week at the sports centre near my house.",
+    "speakingPrompt": "Talk about one of your sport or leisure activities. You should say: what it is; how often you play it; where you do it; and explain why you like to do it.",
+    "writingPrompt": "Write a paragraph about a sport or leisure activity you enjoy."
+   },
+   {
+    "id": 5,
+    "keyword": "film",
+    "topic": "Watching \"The Lion King\"",
+    "example": "For example, I watched it with my family last year.",
+    "speakingExtra": "It is about a young lion called Simba. I watched it at home last year, and I felt very happy.",
+    "speakingPrompt": "Describe one of your favourite films. You should say: what it was about; when and where you watched it; how you felt about it; and explain why it is your favourite film.",
+    "writingPrompt": "Write a paragraph about your favourite film."
+   },
+   {
+    "id": 6,
+    "keyword": "Internet / social media",
+    "topic": "Learning English on Duolingo",
+    "example": "For example, I practise English on my phone every day.",
+    "speakingExtra": "Last week, I saw a video about Duolingo on TikTok.",
+    "speakingPrompt": "Describe something very interesting on social media. You should say: when it was; where you saw it; what you saw; and explain why you think it was interesting.",
+    "writingPrompt": "Write a paragraph about something you found very interesting on the Internet."
+   },
+   {
+    "id": 7,
+    "keyword": "subject",
+    "topic": "Learning English",
+    "example": "For example, I can watch Hollywood films in English.",
+    "speakingExtra": "My favourite subject is English. I started learning it at primary school.",
+    "speakingPrompt": "Talk about your favourite subject. You should say: what subject it is; when you started studying it; why you like it; how important it is to your life.",
+    "writingPrompt": "Write a paragraph about your favourite subject."
+   },
+   {
+    "id": 8,
+    "keyword": "smartphone / electronic device",
+    "topic": "My smartphone",
+    "example": "For example, I use it to call my family and search for information.",
+    "speakingExtra": "My favourite electronic device is my smartphone. I have had it for three years.",
+    "speakingPrompt": "Talk about your favourite electronic device. You should say: what it is; how long you have had it; why it is your favourite object.",
+    "writingPrompt": "Write a paragraph about the importance of smartphones in your life."
+   },
+   {
+    "id": 9,
+    "keyword": "invention",
+    "topic": "The Internet",
+    "example": "For example, I can study online and talk with my friends.",
+    "speakingExtra": "The Internet started in the USA in the 1960s, and many scientists worked on it.",
+    "speakingPrompt": "Talk about the most important invention. You should say: what it is; how it was invented; why it is the most important.",
+    "writingPrompt": "Write a paragraph about the most important invention or discovery to your life."
+   },
+   {
+    "id": 10,
+    "keyword": "family",
+    "writingPrompt": "Write a paragraph about a memorable family experience",
+    "speakingPrompt": "Describe a memorable family experience. You should say: what you did; who were with you; how you felt; why the experience was memorable to you.",
+    "useCustom": true,
+    "custom": "Our trip to the beach is very important to me. There are three main reasons why I like it. First of all, it was a great chance for my family to spend time together. We talked and laughed a lot every day. Secondly, it helped me relax and reduce stress. After a long year of studying, I felt tired, but our trip to the beach made me feel happy and comfortable. Finally, it helped me connect with other people. I could share happy moments with my friends and my family, so we became closer. For example, last summer we swam in the sea and ate seafood together. In conclusion, our trip to the beach is very special and meaningful to me. I will always remember it.",
+    "topic": "Our trip to the beach",
+    "example": "For example, last summer we swam in the sea and ate seafood together.",
+    "speakingExtra": "I went to the beach with my whole family last summer, and I felt very happy."
+   }
+  ],
+  "unseenTopicsForPractice": [
+   "your best friend",
+   "your hometown",
+   "your favourite food",
+   "your favourite season",
+   "a place you want to visit",
+   "your favourite music",
+   "a person you admire",
+   "your dream job"
+  ],
+  "unseenTopicRule": "Lấy cụm sau chữ \"about\" làm [TOPIC], ví dụ \"your best friend\" → \"My best friend\"."
+ },
+ "email": {
+  "minWords": 35,
+  "styles": {
+   "friendly": {
+    "for": "bạn bè (George, Sarah, John, Emma)",
+    "opening": "Hi [NAME],\nHope you are well! I am writing to [PURPOSE].",
+    "closing": "Let me know!\nBest wishes,\nDoanh"
+   },
+   "formal": {
+    "for": "Mr./Ms. + họ (hàng xóm, thầy cô, sếp, chủ nhà)",
+    "opening": "Dear Mr. [SURNAME],\nI am writing to [PURPOSE].",
+    "closing": "Thank you for your kind consideration.\nYours sincerely,\nDoanh"
+   },
+   "formal_hr": {
+    "for": "Dear HR Manager (không biết tên)",
+    "opening": "Dear HR Manager,\nI am writing to [PURPOSE].",
+    "closing": "Thank you for your kind consideration.\nYours faithfully,\nDoanh"
+   }
+  },
+  "bulletRules": [
+   {
+    "startsWith": "Ask (where/how/what/which)",
+    "pattern": "Could you tell me + phần còn lại?"
+   },
+   {
+    "startsWith": "Ask if he/she can",
+    "pattern": "I was wondering if you could + phần còn lại."
+   },
+   {
+    "startsWith": "Invite",
+    "pattern": "I would like to invite you to + sự kiện."
+   },
+   {
+    "startsWith": "Explain your plan",
+    "pattern": "I am planning to + kế hoạch."
+   },
+   {
+    "startsWith": "Mention / State / Explain (về bạn)",
+    "pattern": "I + điều đó (I am interested in… / I heard that…)."
+   },
+   {
+    "startsWith": "Thank / Express appreciation",
+    "pattern": "Thank you very much for + việc đó."
+   },
+   {
+    "startsWith": "Ask for permission / time off",
+    "pattern": "I would like to ask for permission to + việc đó."
+   },
+   {
+    "startsWith": "Recommend",
+    "pattern": "I think you should + việc đó."
+   }
+  ],
+  "prompts": [
+   {
+    "id": 1,
+    "situation": "You want to buy some clothes in an English city.",
+    "instruction": "Write an email to your English friend, George. In your email, you should",
+    "bullets": [
+     "Ask George where to buy cheap clothes",
+     "Ask George how to get there",
+     "Ask what time the store opens and closes."
+    ],
+    "style": "friendly",
+    "purpose": "ask you about buying clothes in the city",
+    "modelAnswer": "Hi George,\nHope you are well! I am writing to ask you about buying clothes in the city.\nCould you tell me where to buy cheap clothes?\nCould you tell me how to get there?\nCould you tell me what time the store opens and closes?\nLet me know!\nBest wishes,\nDoanh"
+   },
+   {
+    "id": 2,
+    "situation": "You want to plan a surprise birthday party for your friend.",
+    "instruction": "Write an email to another friend, Sarah, to invite her and ask for her help with the surprise party. In your email, you should",
+    "bullets": [
+     "Explain your plan to organize a surprise birthday party.",
+     "Invite Sarah to the party.",
+     "Ask if she can help with decorations or food."
+    ],
+    "style": "friendly",
+    "purpose": "tell you about a surprise birthday party",
+    "modelAnswer": "Hi Sarah,\nHope you are well! I am writing to tell you about a surprise birthday party.\nI am planning to organize a surprise birthday party for Mark next Saturday.\nI would like to invite you to the party.\nI was wondering if you could help with decorations or food.\nLet me know!\nBest wishes,\nDoanh"
+   },
+   {
+    "id": 3,
+    "situation": "You want to plan a weekend city break with your friends.",
+    "instruction": "Write an email to your friend, Sarah, to invite her and discuss the details of the trip. In your email, you should",
+    "bullets": [
+     "Explain your plan for the weekend city break.",
+     "Invite Sarah to join you and your friends.",
+     "Discuss possible dates and destination ideas."
+    ],
+    "style": "friendly",
+    "purpose": "invite you on a weekend city break",
+    "modelAnswer": "Hi Sarah,\nHope you are well! I am writing to invite you on a weekend city break.\nI am planning to go on a weekend city break with my friends.\nI would like to invite you to join us.\nCould you tell me which dates are good for you? Do you prefer Paris or London?\nLet me know!\nBest wishes,\nDoanh"
+   },
+   {
+    "id": 4,
+    "situation": "You want to recommend a new book you've recently read to your friend.",
+    "instruction": "Write an email to your friend, John, to share your thoughts about the book. In your email, you should",
+    "bullets": [
+     "Introduce the book and its author",
+     "Explain why you enjoyed the book",
+     "Recommend that John read it and ask if he'd like to borrow your copy."
+    ],
+    "style": "friendly",
+    "purpose": "tell you about a great book",
+    "modelAnswer": "Hi John,\nHope you are well! I am writing to tell you about a great book.\nI would like to tell you about \"The Hobbit\" by J.R.R. Tolkien.\nI enjoyed it because the story is very exciting.\nI think you should read it. Would you like to borrow my copy?\nLet me know!\nBest wishes,\nDoanh"
+   },
+   {
+    "id": 5,
+    "situation": "You want to ask your neighbor, Mr. Smith, for some gardening tips.",
+    "instruction": "Write an email to Mr. Smith to request his advice on gardening. In your email, you should",
+    "bullets": [
+     "Mention your interest in gardening.",
+     "Explain that you've heard he's an experienced gardener.",
+     "Ask if he could share some tips or advice to help you with your garden."
+    ],
+    "style": "formal",
+    "purpose": "ask for your advice on gardening",
+    "modelAnswer": "Dear Mr. Smith,\nI am writing to ask for your advice on gardening.\nI am very interested in gardening.\nI have heard that you are an experienced gardener.\nI was wondering if you could share some tips to help me with my garden.\nThank you for your kind consideration.\nYours sincerely,\nDoanh"
+   },
+   {
+    "id": 6,
+    "situation": "You want to inquire about a job opening at a local company.",
+    "instruction": "Write an email to the HR manager of the company expressing your interest and asking for more information about the position. In your email, you should",
+    "bullets": [
+     "Introduce yourself briefly and mention your interest in the company.",
+     "State that you heard about the job opening and would like more details.",
+     "Ask for information regarding job responsibilities, qualifications, and the application process."
+    ],
+    "style": "formal_hr",
+    "purpose": "ask about the job opening at your company",
+    "modelAnswer": "Dear HR Manager,\nI am writing to ask about the job opening at your company.\nMy name is Doanh, and I am very interested in your company.\nI heard about the job opening and I would like more details.\nCould you tell me about the job responsibilities, qualifications and the application process?\nThank you for your kind consideration.\nYours faithfully,\nDoanh"
+   },
+   {
+    "id": 7,
+    "situation": "You want to thank your English teacher for helping you improve your language skills.",
+    "instruction": "Write an email to your English teacher expressing your gratitude. In your email, you should",
+    "bullets": [
+     "Begin by addressing your teacher and mentioning the class you're in.",
+     "Express your appreciation for their teaching and support.",
+     "Share some specific ways in which your English has improved.",
+     "Conclude by thanking them again for their help."
+    ],
+    "style": "formal",
+    "purpose": "thank you for your English lessons",
+    "modelAnswer": "Dear Mr. Davis,\nI am writing to thank you for your English lessons.\nI am a student in your B1 English class.\nThank you very much for your teaching and support.\nNow my speaking is better and I know more words.\nThank you again for your help.\nYours sincerely,\nDoanh"
+   },
+   {
+    "id": 8,
+    "situation": "You want to invite your friend to a local charity event.",
+    "instruction": "Write an email to your friend, Emma, inviting her to join you at the event. In your email, you should",
+    "bullets": [
+     "Start by addressing Emma and mentioning your upcoming charity event.",
+     "Explain the purpose of the event and why it's important to you.",
+     "Provide details such as the date, time, and location of the event.",
+     "Express your hope that she can attend and join you in supporting the cause."
+    ],
+    "style": "friendly",
+    "purpose": "invite you to a charity event",
+    "modelAnswer": "Hi Emma,\nHope you are well! I am writing to invite you to a charity event.\nI would like to invite you to a charity event.\nThe purpose is to raise money for homeless animals, and it is very important to me.\nIt is on Saturday at 9 a.m. in Central Park.\nI hope you can come and support it!\nBest wishes,\nDoanh"
+   },
+   {
+    "id": 9,
+    "situation": "You want to request time off from your supervisor for a family event.",
+    "instruction": "Write an email to your supervisor, Mr. Johnson, to ask for a few days off. In your email, you should",
+    "bullets": [
+     "Begin by addressing Mr. Johnson and briefly explaining the family event.",
+     "State the dates you need time off and the reason for your request.",
+     "Mention any steps you will take to ensure work continuity during your absence.",
+     "Conclude by expressing your gratitude for considering your request."
+    ],
+    "style": "formal",
+    "purpose": "ask for a few days off",
+    "modelAnswer": "Dear Mr. Johnson,\nI am writing to ask for a few days off.\nI have an important family event: my sister's wedding.\nI would like to ask for permission to take leave from 12th to 14th October.\nI will finish all my reports before I leave.\nThank you for your kind consideration.\nYours sincerely,\nDoanh"
+   },
+   {
+    "id": 10,
+    "situation": "You want to ask your landlord for permission to have a small pet in your apartment.",
+    "instruction": "Write an email to your landlord, Mr. Anderson, to request permission. In your email, you should",
+    "bullets": [
+     "Begin by addressing Mr. Anderson and mentioning your current living situation.",
+     "Explain your desire to have a small pet and the type of pet you're considering.",
+     "Assure your landlord that you will take full responsibility for the pet and address any concerns he may have.",
+     "Conclude by asking for his approval and expressing your appreciation for his consideration."
+    ],
+    "style": "formal",
+    "purpose": "ask for permission to keep a small pet",
+    "modelAnswer": "Dear Mr. Anderson,\nI am writing to ask for permission to keep a small pet.\nI live in apartment 4B.\nI would like to ask for permission to keep a small cat in my apartment.\nI will take full responsibility for it, and it will not cause any damage or noise.\nThank you for your kind consideration.\nYours sincerely,\nDoanh"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luyện khung B1</title>
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1b1f2a;--muted:#5b6475;--line:#d9deea;--pri:#1d4ed8;--pri-ink:#fff;--ok:#15803d;--ok-bg:#dcfce7;--bad:#b91c1c;--bad-bg:#fee2e2;--warn-bg:#fef3c7;--i1:#dbeafe;--i1b:#1e40af;--i2:#dcfce7;--i2b:#166534;--i3:#fce7f3;--i3b:#9d174d;--ph:#ede9fe;--phb:#5b21b6;--hl:#bbf7d0}
+@media (prefers-color-scheme: dark){:root{--bg:#0f1218;--card:#181c25;--ink:#e8ebf2;--muted:#9aa3b5;--line:#2c3344;--pri:#3b82f6;--ok:#4ade80;--ok-bg:#12321f;--bad:#f87171;--bad-bg:#3b1515;--warn-bg:#3a2e0b;--i1:#172a52;--i1b:#93c5fd;--i2:#12321f;--i2b:#86efac;--i3:#3d1430;--i3b:#f9a8d4;--ph:#2a2050;--phb:#c4b5fd;--hl:#14532d}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--pri);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top))}
+header h1{font-size:20px;margin:0;flex:1}
+header a{color:#fff;text-decoration:none;font-size:26px;line-height:1;padding:4px 8px;border-radius:8px}
+header a[hidden]{display:none}
+main{max-width:860px;margin:0 auto;padding:16px 16px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.card h3{margin:0 0 8px;font-size:20px}
+.card h4{margin:0 0 8px;font-size:18px}
+.muted{color:var(--muted)}
+small{font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.btn{font:inherit;font-size:18px;min-height:48px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri);font-weight:600}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:40px;font-size:16px;padding:6px 12px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sel{outline:3px solid var(--pri)}
+.btn.okb{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.btn.badb{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+select,textarea,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px}
+select{min-height:48px;padding:6px 10px;max-width:100%;font-size:17px}
+textarea{width:100%;padding:12px;font-size:19px;line-height:1.5;resize:vertical}
+label.lb{display:block;font-weight:600;margin:12px 0 4px}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:20px;line-height:1.7}
+.prompt .en{margin:6px 0}
+.tag{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.3px;background:var(--ph);color:var(--phb);padding:2px 10px;border-radius:99px}
+.hint{background:var(--warn-bg);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:17px}
+.hint[hidden]{display:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.tile b{display:block;font-size:20px}
+.tile span{color:var(--muted);font-size:16px}
+.tile .ic{font-size:30px}
+.count{font-size:22px;font-weight:700}
+.count big{font-size:40px;color:var(--pri)}
+.i1{background:var(--i1);color:var(--i1b)}.i2{background:var(--i2);color:var(--i2b)}.i3{background:var(--i3);color:var(--i3b)}
+.kp{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.ph{background:var(--ph);color:var(--phb);border-radius:4px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.legend span{padding:4px 10px;border-radius:99px;font-weight:700;font-size:16px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs .btn{flex:1;font-size:16px;padding:8px 6px}
+input.blank{font-family:Georgia,serif;font-size:18px;padding:2px 6px;border:none;border-bottom:2px solid var(--pri);border-radius:6px 6px 0 0;background:var(--i1);max-width:100%;min-width:5ch}
+input.blank.ok{background:var(--ok-bg);border-color:var(--ok)}
+input.blank.bad{background:var(--bad-bg);border-color:var(--bad)}
+.ans{color:var(--ok);font-weight:700;font-size:16px;font-family:system-ui,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{padding:4px 12px;border-radius:99px;font-size:16px;border:1px solid}
+.chip.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.wc{font-size:17px;margin:6px 0 12px;font-weight:600}
+.wc.bad{color:var(--bad)}.wc.ok{color:var(--ok)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.cmp{grid-template-columns:1fr}}
+.hlw{background:var(--hl);border-radius:3px}
+.pre{white-space:pre-line}
+.checks{list-style:none;padding:0;margin:8px 0}
+.checks li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.checks li:last-child{border:0}
+.okt{color:var(--ok);font-weight:700}.badt{color:var(--bad);font-weight:700}
+.big-score{font-size:28px;font-weight:800}
+.timer{font-size:64px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1;margin:8px 0}
+.phase{text-align:center;font-weight:700;font-size:20px}
+.tts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
+.tts select{min-height:40px;font-size:15px;max-width:220px}
+.opts{display:grid;gap:10px}
+.opts .btn{text-align:left;font-family:Georgia,serif;font-size:19px}
+.bullet{border-left:4px solid var(--pri);padding-left:12px;margin:14px 0}
+.bullet .en{font-size:18px}
+.stepper{display:flex;gap:6px;margin-bottom:14px}
+.stepper div{flex:1;text-align:center;padding:6px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px;font-weight:600}
+.stepper .on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.stepper .dn{background:var(--ok-bg);color:var(--ok)}
+.chk{display:flex;align-items:center;gap:8px;font-size:17px;margin:4px 0}
+.chk input{width:22px;height:22px}
+details summary{cursor:pointer;font-weight:700;font-size:18px;padding:6px 0}
+.sent{display:block;width:100%;text-align:left;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.5;margin:6px 0;min-height:44px}
+.drop{min-height:56px;border:2px dashed var(--line);border-radius:12px;padding:6px 8px}
+.tabs4{display:grid;grid-template-columns:repeat(4,1fr)}
+@media (max-width:720px){.tabs4{grid-template-columns:repeat(2,1fr)}}
+.tabs4 .btn{font-size:16px;padding:6px 8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:16px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;z-index:10}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header><a href="#home" id="back" aria-label="Về trang chủ" hidden>←</a><h1 id="title">Luyện khung B1</h1></header>
+<main id="main"></main>
+<div id="toast"></div>
+
+<script id="b1data" type="application/json">
+{
+ "note": "Phương pháp: học 1 khung đoạn văn dùng cho mọi đề Viết Part 3 và Nói Part 2; email viết theo công thức. Tên người viết: Doanh.",
+ "paragraph": {
+  "template": "[TOPIC] is very important to me. There are three main reasons why I like it. First of all, [TOPIC_LOWER] is very useful. It helps me learn a lot of new things, and I can improve my knowledge and skills every day. Secondly, it helps me relax and reduce stress. After a long day of studying, I feel tired, but [TOPIC_LOWER] makes me feel happy and comfortable. Finally, it helps me connect with other people. I can share happy moments with my friends and my family, so we become closer. [EXAMPLE] In conclusion, [TOPIC_LOWER] is not only useful but also very meaningful to me. I think everyone should try it, and I will always love it.",
+  "mnemonic": "HỌC – NGHỈ – NGƯỜI (useful/learn → relax/reduce stress → friends/family)",
+  "keyPhrases": [
+   "is very important to me",
+   "There are three main reasons",
+   "First of all",
+   "is very useful",
+   "learn a lot of new things",
+   "Secondly",
+   "relax and reduce stress",
+   "Finally",
+   "connect with other people",
+   "friends and my family",
+   "In conclusion",
+   "not only useful but also very meaningful"
+  ],
+  "minWords": 120,
+  "speakingOpening": "I'd like to talk about [TOPIC_LOWER].",
+  "speakingClosing": "That's all. Thank you.",
+  "topics": [
+   {
+    "id": 1,
+    "keyword": "healthy",
+    "writingPrompt": "Write a paragraph about how to stay healthy and keep fit.",
+    "speakingPrompt": "Talk about some ways to stay healthy and keep fit. You should talk about: what kind of food and drinks we should eat; what some good exercises are; what a good sleeping habit is; how to improve our mental health.",
+    "useCustom": true,
+    "custom": "Staying healthy is very important to everyone. There are three main ways to stay healthy and keep fit. First of all, we should eat healthy food. We should eat a lot of vegetables and fruit, drink a lot of water and not eat too much fast food. Secondly, we should do exercise every day. For example, we can go jogging or play badminton with our friends. It helps us relax and reduce stress. Finally, we should sleep well. We should go to bed early and sleep seven to eight hours a night. In conclusion, if we eat well, do exercise and sleep well, we will be healthy and happy.",
+    "speakingExtra": "To improve our mental health, we can talk with friends or listen to music."
+   },
+   {
+    "id": 2,
+    "keyword": "achievement",
+    "writingPrompt": "Write a paragraph about an achievement in your life. It could be in sport, education, work or your personal life.",
+    "speakingPrompt": "Describe something you have achieved and you are proud of. You should mention: what you have achieved; when you achieved it; what you did to achieve it; and explain why you are proud of this achievement.",
+    "useCustom": true,
+    "custom": "Passing the university entrance exam is my greatest achievement. There are three main reasons why I am proud of it. First of all, it was very useful. I learned how to study hard and I improved my knowledge every day. Secondly, it helped me feel happy and confident. Before the exam I was very stressed, but now I feel relaxed. Finally, it made my family very happy. My parents were very proud of me, and my friends also congratulated me. In conclusion, passing this exam is not only useful but also very meaningful to me, and I will always remember it.",
+    "speakingExtra": "I achieved it when I was 18."
+   },
+   {
+    "id": 3,
+    "keyword": "book",
+    "topic": "Reading \"Harry Potter\"",
+    "example": "For example, I love Harry's bravery and his friends' loyalty.",
+    "speakingExtra": "It is a fantasy novel. It is about a boy who learns that he is a wizard.",
+    "speakingPrompt": "Describe a book you have recently read and enjoyed. You should say: what kind of book it is; what it is about; why you enjoy reading it.",
+    "writingPrompt": "Write a paragraph about a book you've recently read and enjoyed."
+   },
+   {
+    "id": 4,
+    "keyword": "sport",
+    "topic": "Playing badminton",
+    "example": "For example, I play badminton with my friends every weekend.",
+    "speakingExtra": "I play it three times a week at the sports centre near my house.",
+    "speakingPrompt": "Talk about one of your sport or leisure activities. You should say: what it is; how often you play it; where you do it; and explain why you like to do it.",
+    "writingPrompt": "Write a paragraph about a sport or leisure activity you enjoy."
+   },
+   {
+    "id": 5,
+    "keyword": "film",
+    "topic": "Watching \"The Lion King\"",
+    "example": "For example, I watched it with my family last year.",
+    "speakingExtra": "It is about a young lion called Simba. I watched it at home last year, and I felt very happy.",
+    "speakingPrompt": "Describe one of your favourite films. You should say: what it was about; when and where you watched it; how you felt about it; and explain why it is your favourite film.",
+    "writingPrompt": "Write a paragraph about your favourite film."
+   },
+   {
+    "id": 6,
+    "keyword": "Internet / social media",
+    "topic": "Learning English on Duolingo",
+    "example": "For example, I practise English on my phone every day.",
+    "speakingExtra": "Last week, I saw a video about Duolingo on TikTok.",
+    "speakingPrompt": "Describe something very interesting on social media. You should say: when it was; where you saw it; what you saw; and explain why you think it was interesting.",
+    "writingPrompt": "Write a paragraph about something you found very interesting on the Internet."
+   },
+   {
+    "id": 7,
+    "keyword": "subject",
+    "topic": "Learning English",
+    "example": "For example, I can watch Hollywood films in English.",
+    "speakingExtra": "My favourite subject is English. I started learning it at primary school.",
+    "speakingPrompt": "Talk about your favourite subject. You should say: what subject it is; when you started studying it; why you like it; how important it is to your life.",
+    "writingPrompt": "Write a paragraph about your favourite subject."
+   },
+   {
+    "id": 8,
+    "keyword": "smartphone / electronic device",
+    "topic": "My smartphone",
+    "example": "For example, I use it to call my family and search for information.",
+    "speakingExtra": "My favourite electronic device is my smartphone. I have had it for three years.",
+    "speakingPrompt": "Talk about your favourite electronic device. You should say: what it is; how long you have had it; why it is your favourite object.",
+    "writingPrompt": "Write a paragraph about the importance of smartphones in your life."
+   },
+   {
+    "id": 9,
+    "keyword": "invention",
+    "topic": "The Internet",
+    "example": "For example, I can study online and talk with my friends.",
+    "speakingExtra": "The Internet started in the USA in the 1960s, and many scientists worked on it.",
+    "speakingPrompt": "Talk about the most important invention. You should say: what it is; how it was invented; why it is the most important.",
+    "writingPrompt": "Write a paragraph about the most important invention or discovery to your life."
+   },
+   {
+    "id": 10,
+    "keyword": "family",
+    "writingPrompt": "Write a paragraph about a memorable family experience",
+    "speakingPrompt": "Describe a memorable family experience. You should say: what you did; who were with you; how you felt; why the experience was memorable to you.",
+    "useCustom": true,
+    "custom": "Our trip to the beach is very important to me. There are three main reasons why I like it. First of all, it was a great chance for my family to spend time together. We talked and laughed a lot every day. Secondly, it helped me relax and reduce stress. After a long year of studying, I felt tired, but our trip to the beach made me feel happy and comfortable. Finally, it helped me connect with other people. I could share happy moments with my friends and my family, so we became closer. For example, last summer we swam in the sea and ate seafood together. In conclusion, our trip to the beach is very special and meaningful to me. I will always remember it.",
+    "topic": "Our trip to the beach",
+    "example": "For example, last summer we swam in the sea and ate seafood together.",
+    "speakingExtra": "I went to the beach with my whole family last summer, and I felt very happy."
+   }
+  ],
+  "unseenTopicsForPractice": [
+   "your best friend",
+   "your hometown",
+   "your favourite food",
+   "your favourite season",
+   "a place you want to visit",
+   "your favourite music",
+   "a person you admire",
+   "your dream job"
+  ],
+  "unseenTopicRule": "Lấy cụm sau chữ \"about\" làm [TOPIC], ví dụ \"your best friend\" → \"My best friend\"."
+ },
+ "email": {
+  "minWords": 35,
+  "styles": {
+   "friendly": {
+    "for": "bạn bè (George, Sarah, John, Emma)",
+    "opening": "Hi [NAME],\nHope you are well! I am writing to [PURPOSE].",
+    "closing": "Let me know!\nBest wishes,\nDoanh"
+   },
+   "formal": {
+    "for": "Mr./Ms. + họ (hàng xóm, thầy cô, sếp, chủ nhà)",
+    "opening": "Dear Mr. [SURNAME],\nI am writing to [PURPOSE].",
+    "closing": "Thank you for your kind consideration.\nYours sincerely,\nDoanh"
+   },
+   "formal_hr": {
+    "for": "Dear HR Manager (không biết tên)",
+    "opening": "Dear HR Manager,\nI am writing to [PURPOSE].",
+    "closing": "Thank you for your kind consideration.\nYours faithfully,\nDoanh"
+   }
+  },
+  "bulletRules": [
+   {
+    "startsWith": "Ask (where/how/what/which)",
+    "pattern": "Could you tell me + phần còn lại?"
+   },
+   {
+    "startsWith": "Ask if he/she can",
+    "pattern": "I was wondering if you could + phần còn lại."
+   },
+   {
+    "startsWith": "Invite",
+    "pattern": "I would like to invite you to + sự kiện."
+   },
+   {
+    "startsWith": "Explain your plan",
+    "pattern": "I am planning to + kế hoạch."
+   },
+   {
+    "startsWith": "Mention / State / Explain (về bạn)",
+    "pattern": "I + điều đó (I am interested in… / I heard that…)."
+   },
+   {
+    "startsWith": "Thank / Express appreciation",
+    "pattern": "Thank you very much for + việc đó."
+   },
+   {
+    "startsWith": "Ask for permission / time off",
+    "pattern": "I would like to ask for permission to + việc đó."
+   },
+   {
+    "startsWith": "Recommend",
+    "pattern": "I think you should + việc đó."
+   }
+  ],
+  "prompts": [
+   {
+    "id": 1,
+    "situation": "You want to buy some clothes in an English city.",
+    "instruction": "Write an email to your English friend, George. In your email, you should",
+    "bullets": [
+     "Ask George where to buy cheap clothes",
+     "Ask George how to get there",
+     "Ask what time the store opens and closes."
+    ],
+    "style": "friendly",
+    "purpose": "ask you about buying clothes in the city",
+    "modelAnswer": "Hi George,\nHope you are well! I am writing to ask you about buying clothes in the city.\nCould you tell me where to buy cheap clothes?\nCould you tell me how to get there?\nCould you tell me what time the store opens and closes?\nLet me know!\nBest wishes,\nDoanh"
+   },
+   {
+    "id": 2,
+    "situation": "You want to plan a surprise birthday party for your friend.",
+    "instruction": "Write an email to another friend, Sarah, to invite her and ask for her help with the surprise party. In your email, you should",
+    "bullets": [
+     "Explain your plan to organize a surprise birthday party.",
+     "Invite Sarah to the party.",
+     "Ask if she can help with decorations or food."
+    ],
+    "style": "friendly",
+    "purpose": "tell you about a surprise birthday party",
+    "modelAnswer": "Hi Sarah,\nHope you are well! I am writing to tell you about a surprise birthday party.\nI am planning to organize a surprise birthday party for Mark next Saturday.\nI would like to invite you to the party.\nI was wondering if you could help with decorations or food.\nLet me know!\nBest wishes,\nDoanh"
+   },
+   {
+    "id": 3,
+    "situation": "You want to plan a weekend city break with your friends.",
+    "instruction": "Write an email to your friend, Sarah, to invite her and discuss the details of the trip. In your email, you should",
+    "bullets": [
+     "Explain your plan for the weekend city break.",
+     "Invite Sarah to join you and your friends.",
+     "Discuss possible dates and destination ideas."
+    ],
+    "style": "friendly",
+    "purpose": "invite you on a weekend city break",
+    "modelAnswer": "Hi Sarah,\nHope you are well! I am writing to invite you on a weekend city break.\nI am planning to go on a weekend city break with my friends.\nI would like to invite you to join us.\nCould you tell me which dates are good for you? Do you prefer Paris or London?\nLet me know!\nBest wishes,\nDoanh"
+   },
+   {
+    "id": 4,
+    "situation": "You want to recommend a new book you've recently read to your friend.",
+    "instruction": "Write an email to your friend, John, to share your thoughts about the book. In your email, you should",
+    "bullets": [
+     "Introduce the book and its author",
+     "Explain why you enjoyed the book",
+     "Recommend that John read it and ask if he'd like to borrow your copy."
+    ],
+    "style": "friendly",
+    "purpose": "tell you about a great book",
+    "modelAnswer": "Hi John,\nHope you are well! I am writing to tell you about a great book.\nI would like to tell you about \"The Hobbit\" by J.R.R. Tolkien.\nI enjoyed it because the story is very exciting.\nI think you should read it. Would you like to borrow my copy?\nLet me know!\nBest wishes,\nDoanh"
+   },
+   {
+    "id": 5,
+    "situation": "You want to ask your neighbor, Mr. Smith, for some gardening tips.",
+    "instruction": "Write an email to Mr. Smith to request his advice on gardening. In your email, you should",
+    "bullets": [
+     "Mention your interest in gardening.",
+     "Explain that you've heard he's an experienced gardener.",
+     "Ask if he could share some tips or advice to help you with your garden."
+    ],
+    "style": "formal",
+    "purpose": "ask for your advice on gardening",
+    "modelAnswer": "Dear Mr. Smith,\nI am writing to ask for your advice on gardening.\nI am very interested in gardening.\nI have heard that you are an experienced gardener.\nI was wondering if you could share some tips to help me with my garden.\nThank you for your kind consideration.\nYours sincerely,\nDoanh"
+   },
+   {
+    "id": 6,
+    "situation": "You want to inquire about a job opening at a local company.",
+    "instruction": "Write an email to the HR manager of the company expressing your interest and asking for more information about the position. In your email, you should",
+    "bullets": [
+     "Introduce yourself briefly and mention your interest in the company.",
+     "State that you heard about the job opening and would like more details.",
+     "Ask for information regarding job responsibilities, qualifications, and the application process."
+    ],
+    "style": "formal_hr",
+    "purpose": "ask about the job opening at your company",
+    "modelAnswer": "Dear HR Manager,\nI am writing to ask about the job opening at your company.\nMy name is Doanh, and I am very interested in your company.\nI heard about the job opening and I would like more details.\nCould you tell me about the job responsibilities, qualifications and the application process?\nThank you for your kind consideration.\nYours faithfully,\nDoanh"
+   },
+   {
+    "id": 7,
+    "situation": "You want to thank your English teacher for helping you improve your language skills.",
+    "instruction": "Write an email to your English teacher expressing your gratitude. In your email, you should",
+    "bullets": [
+     "Begin by addressing your teacher and mentioning the class you're in.",
+     "Express your appreciation for their teaching and support.",
+     "Share some specific ways in which your English has improved.",
+     "Conclude by thanking them again for their help."
+    ],
+    "style": "formal",
+    "purpose": "thank you for your English lessons",
+    "modelAnswer": "Dear Mr. Davis,\nI am writing to thank you for your English lessons.\nI am a student in your B1 English class.\nThank you very much for your teaching and support.\nNow my speaking is better and I know more words.\nThank you again for your help.\nYours sincerely,\nDoanh"
+   },
+   {
+    "id": 8,
+    "situation": "You want to invite your friend to a local charity event.",
+    "instruction": "Write an email to your friend, Emma, inviting her to join you at the event. In your email, you should",
+    "bullets": [
+     "Start by addressing Emma and mentioning your upcoming charity event.",
+     "Explain the purpose of the event and why it's important to you.",
+     "Provide details such as the date, time, and location of the event.",
+     "Express your hope that she can attend and join you in supporting the cause."
+    ],
+    "style": "friendly",
+    "purpose": "invite you to a charity event",
+    "modelAnswer": "Hi Emma,\nHope you are well! I am writing to invite you to a charity event.\nI would like to invite you to a charity event.\nThe purpose is to raise money for homeless animals, and it is very important to me.\nIt is on Saturday at 9 a.m. in Central Park.\nI hope you can come and support it!\nBest wishes,\nDoanh"
+   },
+   {
+    "id": 9,
+    "situation": "You want to request time off from your supervisor for a family event.",
+    "instruction": "Write an email to your supervisor, Mr. Johnson, to ask for a few days off. In your email, you should",
+    "bullets": [
+     "Begin by addressing Mr. Johnson and briefly explaining the family event.",
+     "State the dates you need time off and the reason for your request.",
+     "Mention any steps you will take to ensure work continuity during your absence.",
+     "Conclude by expressing your gratitude for considering your request."
+    ],
+    "style": "formal",
+    "purpose": "ask for a few days off",
+    "modelAnswer": "Dear Mr. Johnson,\nI am writing to ask for a few days off.\nI have an important family event: my sister's wedding.\nI would like to ask for permission to take leave from 12th to 14th October.\nI will finish all my reports before I leave.\nThank you for your kind consideration.\nYours sincerely,\nDoanh"
+   },
+   {
+    "id": 10,
+    "situation": "You want to ask your landlord for permission to have a small pet in your apartment.",
+    "instruction": "Write an email to your landlord, Mr. Anderson, to request permission. In your email, you should",
+    "bullets": [
+     "Begin by addressing Mr. Anderson and mentioning your current living situation.",
+     "Explain your desire to have a small pet and the type of pet you're considering.",
+     "Assure your landlord that you will take full responsibility for the pet and address any concerns he may have.",
+     "Conclude by asking for his approval and expressing your appreciation for his consideration."
+    ],
+    "style": "formal",
+    "purpose": "ask for permission to keep a small pet",
+    "modelAnswer": "Dear Mr. Anderson,\nI am writing to ask for permission to keep a small pet.\nI live in apartment 4B.\nI would like to ask for permission to keep a small cat in my apartment.\nI will take full responsibility for it, and it will not cause any damage or noise.\nThank you for your kind consideration.\nYours sincerely,\nDoanh"
+   }
+  ]
+ }
+}
+</script>
+
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById('b1data').textContent);
+const P = DATA.paragraph, E = DATA.email;
+
+/* ---------- Lưu trữ ---------- */
+const LS_KEY = 'b1khung_v1';
+let store = { progress:{}, drafts:{}, settings:{ voice:'', rate:'normal' } };
+try {
+  const raw = localStorage.getItem(LS_KEY);
+  if (raw) {
+    const o = JSON.parse(raw) || {};
+    store.progress = o.progress || {};
+    store.drafts = o.drafts || {};
+    store.settings = Object.assign(store.settings, o.settings || {});
+  }
+} catch (e) {}
+let saveTimer = null;
+function save(){ clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 300); }
+function saveNow(){ try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch (e) {} }
+function prog(k, def){ if (!store.progress[k]) store.progress[k] = def; return store.progress[k]; }
+window.addEventListener('pagehide', saveNow);
+
+/* ---------- Tiện ích ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const wordCount = s => (String(s).trim().match(/\S+/g) || []).length;
+function loose(s){ return ' ' + String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/'/g,'').replace(/[^a-z0-9]+/g,' ').trim() + ' '; }
+function hasPhrase(text, phrase){ return loose(text).includes(loose(phrase)); }
+function findAll(text, sub){ const r=[]; if(!sub) return r; let i=text.indexOf(sub); while(i>=0){ r.push(i); i=text.indexOf(sub,i+sub.length);} return r; }
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2500); }
+
+/* ---------- Ghép bài mẫu ---------- */
+const PROPER = ['English','Harry','Duolingo','TikTok','Vietnam','Hanoi','I','Hollywood'];
+function lowerFirst(s){
+  const w = s.split(/\s+/)[0].replace(/[^A-Za-z]/g,'');
+  if (PROPER.includes(w) || (w.length>1 && w === w.toUpperCase())) return s;
+  return s.charAt(0).toLowerCase() + s.slice(1);
+}
+function upperFirst(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function fillTemplate(topic, example){
+  let s = P.template.split('[TOPIC_LOWER]').join(lowerFirst(topic)).split('[TOPIC]').join(topic);
+  s = example ? s.split('[EXAMPLE]').join(example) : s.replace(/\[EXAMPLE\]\s*/g,'');
+  return s;
+}
+// unseenTopicRule: cụm sau "about" → [TOPIC]; "your" → "My", "you" → "I"
+function unseenTopic(u){ return upperFirst(u.replace(/^your\s+/i,'my ').replace(/\byou\b/g,'I')); }
+function customSubject(t){ const m = t.custom.split('.')[0].match(/^(.*?)\s+is\s/); return m ? m[1] : t.keyword; }
+const topicLabel = t => t.useCustom ? `Dùng bản riêng – Đề ${pad(t.id)}` : t.topic;
+// Câu mở đầu khi nói cho đề dùng bản riêng (các đề khác lấy từ câu đầu đoạn custom)
+const CUSTOM_SPEAK_TOPIC = { 1:'some ways to stay healthy and keep fit', 2:'my greatest achievement' };
+// Khi chấm đề dùng bản riêng chỉ kiểm tra các cụm cấu trúc chung
+const COMMON_PHRASES = ['There are three main','First of all','Secondly','Finally','In conclusion'];
+const CONNECTORS = ['First of all','Secondly','Finally','In conclusion'];
+function phrasesFor(t){ return t && t.useCustom ? COMMON_PHRASES : P.keyPhrases; }
+
+function paraItems(){
+  const seen = P.topics.map(t => ({ key:'t'+t.id, kind:'seen', t, title:`Đề ${pad(t.id)} – ${t.keyword}`, prompt:t.writingPrompt }));
+  const unseen = P.unseenTopicsForPractice.map((u,i) => ({ key:'u'+i, kind:'unseen', u, title:`Đề lạ – ${u}`, prompt:`Write a paragraph about ${u}.` }));
+  return seen.concat(unseen);
+}
+function writingModel(item){
+  if (item.kind === 'unseen') return fillTemplate(unseenTopic(item.u), null);
+  return item.t.useCustom ? item.t.custom : fillTemplate(item.t.topic, item.t.example);
+}
+function topicPhrase(item){
+  if (item.kind === 'unseen') return unseenTopic(item.u);
+  return item.t.useCustom ? customSubject(item.t) : item.t.topic;
+}
+function speakingModel(t){
+  const tl = t.useCustom ? (CUSTOM_SPEAK_TOPIC[t.id] || lowerFirst(customSubject(t))) : lowerFirst(t.topic);
+  const body = t.useCustom ? t.custom : fillTemplate(t.topic, t.example);
+  const i = body.indexOf('There are three main');
+  return [P.speakingOpening.split('[TOPIC_LOWER]').join(tl), t.speakingExtra, i>=0 ? body.slice(i) : body, P.speakingClosing].join(' ');
+}
+const STOP = new Set(['my','the','and','our','your','a','an','to','of','on','in','for','with','about','is','i','we','some','how','ways']);
+function mentionsTopic(text, item){
+  let words = loose(topicPhrase(item)).trim().split(' ').filter(w => w.length>2 && !STOP.has(w));
+  if (item.kind==='seen' && item.t.useCustom) words = words.concat(loose(item.t.keyword).trim().split(' '));
+  words = Array.from(new Set(words));
+  if (!words.length) return true;
+  const lt = loose(text);
+  const hit = words.filter(w => lt.includes(' '+w+' ') || lt.includes(' '+w+'s '));
+  return hit.length >= Math.ceil(words.length/2);
+}
+
+/* ---------- Tô màu ---------- */
+function renderRanges(text, ranges){
+  const cls = new Array(text.length).fill('');
+  ranges.forEach(r => { for (let i=r.s;i<r.e && i<text.length;i++) cls[i] = cls[i] ? cls[i]+' '+r.c : r.c; });
+  let out='', cur=null, buf='';
+  const flush = () => { if (buf) out += cur ? `<span class="${cur}">${esc(buf)}</span>` : esc(buf); };
+  for (let i=0;i<text.length;i++){ if (cls[i]!==cur){ flush(); cur=cls[i]; buf=''; } buf+=text[i]; }
+  flush();
+  return out;
+}
+function ideaRanges(text, endMarker){
+  const a=text.indexOf('First of all'), b=text.indexOf('Secondly'), c=text.indexOf('Finally');
+  let d = endMarker ? text.indexOf(endMarker) : -1; if (d<0) d = text.indexOf('In conclusion');
+  const trim = x => (text[x-1]===' ' ? x-1 : x);
+  const r=[];
+  if (a>=0 && b>a) r.push({s:a,e:trim(b),c:'i1'});
+  if (b>=0 && c>b) r.push({s:b,e:trim(c),c:'i2'});
+  if (c>=0 && d>c) r.push({s:c,e:trim(d),c:'i3'});
+  return r;
+}
+function phraseRanges(text, phrases, cls){
+  const r=[]; phrases.forEach(p => { const i=text.indexOf(p); if(i>=0) r.push({s:i,e:i+p.length,c:cls}); }); return r;
+}
+function diffHighlight(model, user){
+  const tok = s => String(s).match(/\n|[^\s]+/g) || [];
+  const key = w => w.toLowerCase().replace(/[’‘]/g,"'").replace(/^[^a-z0-9']+|[^a-z0-9']+$/g,'');
+  const A=tok(model), B=tok(user);
+  const ai=[], bi=[];
+  A.forEach((w,i)=>{ if(w!=='\n' && key(w)) ai.push(i); });
+  B.forEach((w,i)=>{ if(w!=='\n' && key(w)) bi.push(i); });
+  const n=ai.length, m=bi.length;
+  const dp = Array.from({length:n+1}, () => new Uint16Array(m+1));
+  for (let i=n-1;i>=0;i--) for (let j=m-1;j>=0;j--)
+    dp[i][j] = key(A[ai[i]])===key(B[bi[j]]) ? dp[i+1][j+1]+1 : Math.max(dp[i+1][j], dp[i][j+1]);
+  const ma=new Set(), mb=new Set();
+  let i=0,j=0;
+  while(i<n && j<m){
+    if (key(A[ai[i]])===key(B[bi[j]])){ ma.add(ai[i]); mb.add(bi[j]); i++; j++; }
+    else if (dp[i+1][j] >= dp[i][j+1]) i++; else j++;
+  }
+  const render = (T, M) => T.map((w,k) => w==='\n' ? '<br>' : (M.has(k) ? `<span class="hlw">${esc(w)}</span>` : esc(w))).join(' ').replace(/ <br> /g,'<br>');
+  return { modelHtml: render(A,ma), userHtml: render(B,mb), pct: n ? Math.round(ma.size/n*100) : 0 };
+}
+
+/* ---------- Đọc to (speechSynthesis) ---------- */
+const TTS = {}; let ttsSeq = 0;
+const hasTTS = 'speechSynthesis' in window;
+function enVoices(){ return hasTTS ? speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)) : []; }
+function ttsHtml(text){
+  if (!hasTTS) return '<div class="tts"><small class="muted">Trình duyệt này không hỗ trợ đọc to.</small></div>';
+  const id = 't'+(++ttsSeq); TTS[id] = text;
+  return `<div class="tts"><button class="btn sm pri" data-tts-play="${id}">🔊 Nghe bài mẫu</button><button class="btn sm ghost" data-tts-stop>⏹ Dừng</button>
+  <select class="voice-sel" aria-label="Chọn giọng đọc"></select>
+  <select class="rate-sel" aria-label="Tốc độ đọc"><option value="slow">🐢 Chậm</option><option value="normal">Bình thường</option></select></div>`;
+}
+function populateVoices(){
+  const vs = enVoices();
+  if (vs.length && !vs.some(v => v.voiceURI===store.settings.voice)) {
+    const us = vs.find(v => v.lang==='en-US' || v.lang==='en_US');
+    store.settings.voice = (us || vs[0]).voiceURI;
+  }
+  $$('.voice-sel').forEach(s => {
+    s.innerHTML = vs.length ? vs.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('') : '<option value="">Giọng mặc định (en-US)</option>';
+    s.value = store.settings.voice;
+  });
+  $$('.rate-sel').forEach(s => s.value = store.settings.rate);
+}
+if (hasTTS) speechSynthesis.onvoiceschanged = populateVoices;
+function speak(text){
+  if (!hasTTS) return toast('Trình duyệt không hỗ trợ đọc to');
+  speechSynthesis.cancel();
+  const v = enVoices().find(x => x.voiceURI===store.settings.voice);
+  const rate = store.settings.rate==='slow' ? 0.75 : 1;
+  // Chia câu để tránh bị ngắt giữa chừng trên Chrome
+  String(text).split(/(?<=[.!?])\s+/).forEach(sen => {
+    const u = new SpeechSynthesisUtterance(sen);
+    u.lang = 'en-US'; if (v) u.voice = v; u.rate = rate;
+    speechSynthesis.speak(u);
+  });
+}
+document.addEventListener('click', e => {
+  const p = e.target.closest('[data-tts-play]'); if (p) speak(TTS[p.dataset.ttsPlay]);
+  if (e.target.closest('[data-tts-stop]') && hasTTS) speechSynthesis.cancel();
+});
+document.addEventListener('change', e => {
+  if (e.target.matches('.voice-sel')) { store.settings.voice = e.target.value; $$('.voice-sel').forEach(s=>s.value=e.target.value); save(); }
+  if (e.target.matches('.rate-sel')) { store.settings.rate = e.target.value; $$('.rate-sel').forEach(s=>s.value=e.target.value); save(); }
+});
+
+/* ---------- Dọn dẹp khi đổi màn hình ---------- */
+let cleanups = [];
+function addCleanup(f){ cleanups.push(f); }
+function runCleanup(){ cleanups.forEach(f => { try{ f(); }catch(e){} }); cleanups = []; if (hasTTS) speechSynthesis.cancel(); }
+
+function examNextHtml(opts){ return opts.exam ? `<div class="row" style="margin-top:16px"><button class="btn pri" data-next>Phần tiếp theo →</button></div>` : ''; }
+
+/* ==========================================================
+   1. HỌC THUỘC KHUNG
+   ========================================================== */
+// Các từ KHÔNG ẩn khi điền từ ở bản riêng (từ chức năng, tính từ/trạng từ thường gặp)
+const FUNC_WORDS = new Set(('a an the and or but so to of in on at for with from by about as into is are was were be been am it its i me my we us our you your he she they them their his her him this that these those there here very not too much many lot lots every all also how if will can could should would now before after then than more most some any one two three seven eight '
+  + 'important happy useful tired comfortable closer special meaningful proud confident stressed relaxed early long well hard fast great greatest main new other together always really everyone why last').split(/\s+/));
+const STRUCT_PHRASES = ['There are three main','First of all','Secondly','Finally','In conclusion','For example'];
+function sentencesOf(text){ return text.split(/(?<=[.!?])\s+|(?<=\[EXAMPLE\])\s+/).map(s=>s.trim()).filter(Boolean); }
+// Tự chọn danh từ/động từ chính trong mỗi câu (bỏ từ nối và từ chức năng)
+function contentBlanks(text){
+  const protect = [];
+  STRUCT_PHRASES.forEach(p => findAll(text,p).forEach(i => protect.push([i,i+p.length])));
+  const out = []; const re = /[A-Za-z]+/g; let m;
+  while ((m = re.exec(text))){
+    const s=m.index, e=s+m[0].length, w=m[0];
+    if (w.length<3 || FUNC_WORDS.has(w.toLowerCase())) continue;
+    if (protect.some(([a,b]) => s<b && e>a)) continue;
+    out.push({s, e, ans:w});
+  }
+  return out;
+}
+function frameTabs(){
+  const tabs = [{ key:'gen', label:'Khung chung', text:P.template }];
+  [[1,'Sức khỏe'],[2,'Thành tích'],[10,'Gia đình']].forEach(([id,vn]) => {
+    const t = P.topics.find(x => x.id===id && x.useCustom);
+    if (t) tabs.push({ key:'t'+id, label:`Đề ${pad(id)} – ${vn}`, text:t.custom, t });
+  });
+  return tabs;
+}
+function viewFrame(el){
+  const tabs = frameTabs();
+  let tab = tabs[0], mode='view', topicId='', level=1, hidden=[], ord=null;
+  const tTopics = P.topics.filter(t => !t.useCustom);
+
+  function blanksOf(){
+    if (tab.key==='gen') return P.keyPhrases.map(p => ({s:P.template.indexOf(p), ans:p})).filter(x=>x.s>=0).map(x=>({...x, e:x.s+x.ans.length}));
+    return contentBlanks(tab.text);
+  }
+  function endMarkerOf(text){ const fe=text.indexOf('For example'); return fe>text.indexOf('Finally') ? 'For example' : null; }
+  function ideaLegend(text){
+    const r = ideaRanges(text, endMarkerOf(text));
+    return r.map((x,k) => { const seg = text.slice(x.s,x.e).replace(/^(First of all|Secondly|Finally),?\s*/,''); const short = seg.split(/[.,]/)[0].split(/\s+/).slice(0,7).join(' ');
+      return `<span class="${x.c}">${'①②③'[k]} ${esc(short)}…</span>`; }).join('');
+  }
+  function viewHtml(){
+    let text, ranges, extra='';
+    if (tab.key==='gen'){
+      if (!topicId){
+        text = P.template;
+        ranges = ideaRanges(text,'[EXAMPLE]').concat(phraseRanges(text,P.keyPhrases,'kp'));
+        ['[TOPIC]','[TOPIC_LOWER]','[EXAMPLE]'].forEach(ph => findAll(text, ph).forEach(i => ranges.push({s:i,e:i+ph.length,c:'ph'})));
+      } else {
+        const t = P.topics.find(x => String(x.id)===topicId);
+        text = fillTemplate(t.topic, t.example);
+        ranges = ideaRanges(text, t.example).concat(phraseRanges(text,P.keyPhrases,'kp'));
+        [t.topic, lowerFirst(t.topic), t.example].forEach(ph => findAll(text, ph).forEach(i => ranges.push({s:i,e:i+ph.length,c:'ph'})));
+      }
+      extra = `<div class="row"><select id="fTopic" aria-label="Chọn đề để ghép">
+          <option value="">Khung gốc (có [TOPIC])</option>
+          ${tTopics.map(t => `<option value="${t.id}" ${String(t.id)===topicId?'selected':''}>Ghép với Đề ${pad(t.id)} – ${esc(t.keyword)}</option>`).join('')}
+        </select></div>`;
+    } else {
+      text = tab.text;
+      ranges = ideaRanges(text, endMarkerOf(text));
+      CONNECTORS.concat(['There are three main']).forEach(p => findAll(text,p).forEach(i => ranges.push({s:i,e:i+p.length,c:'kp'})));
+    }
+    const note = tab.key==='gen'
+      ? `<div class="card"><h4>Cách nhớ</h4>
+          <p style="margin:0">Mở bài: <b>[TOPIC] is very important to me</b> → <b>3 lý do</b> theo thứ tự HỌC – NGHỈ – NGƯỜI → câu ví dụ <span class="ph">[EXAMPLE]</span> → <b>In conclusion…</b></p>
+          <p class="muted" style="margin:8px 0 0">Chữ <span class="kp">gạch chân đậm</span> là 12 cụm bắt buộc phải nhớ. <span class="ph">[TOPIC]</span> viết hoa đầu câu, <span class="ph">[TOPIC_LOWER]</span> viết thường chữ đầu.</p></div>`
+      : `<div class="card"><h4>Cách nhớ</h4><p style="margin:0">Đề ${pad(tab.t.id)} (<b>${esc(tab.t.keyword)}</b>) <b>không dùng khung chung</b>. Vẫn giữ các từ nối <span class="kp">First of all / Secondly / Finally / In conclusion</span>.</p>
+          <p class="muted" style="margin:8px 0 0">${tab.text.split(/\s+/).length} từ.</p></div>`;
+    return extra + `<div class="card"><p class="en" style="margin:0">${renderRanges(text, ranges)}</p>${ttsHtml(text)}</div>` + note;
+  }
+  function newBlanks(){
+    const all = blanksOf(), n = all.length;
+    const k = level===1 ? Math.ceil(n*0.3) : level===2 ? Math.ceil(n*0.6) : n;
+    hidden = shuffle(all.map((_,i)=>i)).slice(0,k);
+  }
+  function fillHtml(){
+    const text = tab.text, all = blanksOf();
+    const pos = hidden.map(i => ({i, ...all[i]})).sort((a,b)=>a.s-b.s);
+    let out='', last=0;
+    pos.forEach(x => {
+      out += esc(text.slice(last, x.s));
+      out += `<input class="blank" data-i="${x.i}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:${Math.min(x.ans.length+2, 34)}ch" aria-label="Chỗ trống">`;
+      last = x.e;
+    });
+    out += esc(text.slice(last));
+    const best = (prog('fill2',{})[tab.key] || {})[level];
+    return `<div class="row">${[1,2,3].map(l => `<button class="btn ${l===level?'sel pri':''}" data-level="${l}">${l===1?'Mức 1 · ẩn 30%':l===2?'Mức 2 · ẩn 60%':'Mức 3 · ẩn hết'}</button>`).join('')}</div>
+      <div class="card"><p class="muted" style="margin-top:0">${tab.key==='gen'?'Gõ cụm từ còn thiếu':'Gõ danh từ / động từ còn thiếu'} vào chỗ trống (không cần đúng chữ hoa/thường).${best!=null?` Kỷ lục mức này: <b>${best}%</b>`:''}</p>
+      <p class="en" style="margin:0">${out}</p></div>
+      <div class="row"><button class="btn pri" id="fCheck">✅ Chấm</button><button class="btn" id="fNew">🔄 Làm mới</button></div>
+      <div id="fRes"></div>`;
+  }
+  /* ----- Ghép câu ----- */
+  function newOrder(){
+    const sents = sentencesOf(tab.text), idx = sents.map((_,i)=>i);
+    let pool = shuffle(idx); if (pool.length>1 && pool.every((v,i)=>v===i)) pool.reverse();
+    ord = { sents, pool, ans:[], checked:false };
+  }
+  function orderHtml(){
+    const best = prog('order',{})[tab.key];
+    const ansHtml = ord.ans.map((si,k) => {
+      const c = ord.checked ? (si===k ? 'okb' : 'badb') : '';
+      return `<button class="btn sent ${c}" draggable="${!ord.checked}" data-ans="${k}"><b>${k+1}.</b> ${esc(ord.sents[si])}</button>`;
+    }).join('');
+    const poolHtml = ord.pool.map(si => `<button class="btn sent" draggable="true" data-pool="${si}">${esc(ord.sents[si])}</button>`).join('');
+    return `<div class="card"><p class="muted" style="margin-top:0">Bấm lần lượt từng câu bên dưới theo đúng thứ tự (hoặc kéo thả). Bấm vào câu đã chọn để bỏ ra.${best!=null?` Kỷ lục: <b>${best}%</b>`:''}</p>
+        <h4>Đoạn văn của bạn (${ord.ans.length}/${ord.sents.length} câu)</h4>
+        <div class="drop" id="oAns" data-zone="ans">${ansHtml || '<span class="muted">Chưa chọn câu nào</span>'}</div>
+        ${ord.pool.length ? `<h4 style="margin-top:14px">Các câu bị xáo trộn</h4><div class="drop" id="oPool" data-zone="pool">${poolHtml}</div>` : ''}
+      </div>
+      <div class="row"><button class="btn pri" id="oCheck" ${ord.pool.length||ord.checked?'disabled':''}>✅ Chấm</button><button class="btn" id="oNew">🔀 Xáo lại</button><button class="btn ghost" id="oShow">👀 Xem đáp án</button></div>
+      <div id="oRes"></div>`;
+  }
+  function drawOrder(){ $('#fBody',el).innerHTML = orderHtml(); }
+  function draw(){
+    el.innerHTML = `<div class="tabs tabs4">${tabs.map(t => `<button class="btn ${t===tab?'pri':''}" data-tab="${t.key}">${esc(t.label)}</button>`).join('')}</div>
+      ${tab.key==='gen'
+        ? `<div class="card"><b>Mẹo nhớ:</b> ${esc(P.mnemonic)}
+            <div class="legend"><span class="i1">① HỌC – useful, learn</span><span class="i2">② NGHỈ – relax, reduce stress</span><span class="i3">③ NGƯỜI – friends, family</span></div></div>`
+        : `<div class="card"><b>3 ý chính:</b><div class="legend">${ideaLegend(tab.text)}</div></div>`}
+      <div class="tabs"><button class="btn ${mode==='view'?'pri':''}" data-mode="view">📖 Xem</button><button class="btn ${mode==='fill'?'pri':''}" data-mode="fill">✍️ Điền từ</button><button class="btn ${mode==='order'?'pri':''}" data-mode="order">🧩 Ghép câu</button></div>
+      <div id="fBody">${mode==='view' ? viewHtml() : mode==='fill' ? fillHtml() : orderHtml()}</div>`;
+    populateVoices();
+  }
+  function resetMode(){ if (mode==='fill') newBlanks(); if (mode==='order') newOrder(); }
+  el.onclick = e => {
+    const tb = e.target.closest('[data-tab]'); if (tb){ tab = tabs.find(t=>t.key===tb.dataset.tab); resetMode(); draw(); return; }
+    const m = e.target.closest('[data-mode]'); if (m){ mode=m.dataset.mode; resetMode(); draw(); return; }
+    const l = e.target.closest('[data-level]'); if (l){ level=+l.dataset.level; newBlanks(); draw(); return; }
+    const id = e.target.closest('button') && e.target.closest('button').id;
+    if (id==='fNew'){ newBlanks(); draw(); return; }
+    if (id==='fCheck'){
+      const all = blanksOf(), ins = $$('input.blank', el); let ok=0;
+      $$('.ans', el).forEach(a => a.remove());
+      ins.forEach(inp => {
+        const ans = all[+inp.dataset.i].ans;
+        const good = loose(inp.value)===loose(ans);
+        inp.classList.toggle('ok', good); inp.classList.toggle('bad', !good);
+        if (good) ok++; else inp.insertAdjacentHTML('afterend', ` <span class="ans">(${esc(ans)})</span>`);
+      });
+      const pct = ins.length ? Math.round(ok/ins.length*100) : 0;
+      const f = prog('fill2',{}); f[tab.key] = f[tab.key] || {}; if (f[tab.key][level]==null || pct>f[tab.key][level]) f[tab.key][level]=pct; save();
+      $('#fRes',el).innerHTML = `<div class="card"><div class="big-score">${ok}/${ins.length} đúng · ${pct}%</div>
+        <p style="margin:6px 0 0">${pct===100 ? (level<3 ? '🎉 Tuyệt! Thử lên mức tiếp theo.' : '🏆 Thuộc bài rồi! Thử chế độ Ghép câu.') : 'Xem đáp án màu xanh, rồi bấm “Làm mới” để luyện lại.'}</p></div>`;
+      return;
+    }
+    // Ghép câu
+    const pb = e.target.closest('[data-pool]');
+    if (pb && !ord.checked){ const si=+pb.dataset.pool; ord.pool=ord.pool.filter(x=>x!==si); ord.ans.push(si); drawOrder(); return; }
+    const ab = e.target.closest('[data-ans]');
+    if (ab && !ord.checked){ const k=+ab.dataset.ans; ord.pool.push(ord.ans[k]); ord.ans.splice(k,1); drawOrder(); return; }
+    if (id==='oNew'){ newOrder(); drawOrder(); return; }
+    if (id==='oShow'){ ord.ans = ord.sents.map((_,i)=>i); ord.pool=[]; ord.checked=true; drawOrder();
+      $('#oRes',el).innerHTML = '<div class="card">Đây là thứ tự đúng. Bấm “Xáo lại” để tự làm.</div>'; return; }
+    if (id==='oCheck'){
+      ord.checked = true;
+      const ok = ord.ans.filter((si,k)=>si===k).length, n = ord.sents.length, pct = Math.round(ok/n*100);
+      const o = prog('order',{}); if (o[tab.key]==null || pct>o[tab.key]) o[tab.key]=pct; save();
+      drawOrder();
+      $('#oRes',el).innerHTML = `<div class="card"><div class="big-score">${ok}/${n} câu đúng vị trí · ${pct}%</div>
+        <p style="margin:6px 0 0">${pct===100 ? '🎉 Hoàn hảo! Bạn đã nhớ đúng thứ tự cả đoạn.' : 'Câu màu đỏ đang sai vị trí. Bấm “Xem đáp án” hoặc “Xáo lại” để làm lại.'}</p></div>`;
+    }
+  };
+  // Kéo thả (máy tính)
+  el.ondragstart = e => {
+    const a = e.target.closest('[data-ans],[data-pool]'); if (!a || !ord || ord.checked) return;
+    e.dataTransfer.setData('text/plain', a.dataset.ans!=null ? 'a'+a.dataset.ans : 'p'+a.dataset.pool);
+  };
+  el.ondragover = e => { if (e.target.closest('[data-zone]')) e.preventDefault(); };
+  el.ondrop = e => {
+    const zone = e.target.closest('[data-zone]'); if (!zone || !ord || ord.checked) return;
+    e.preventDefault();
+    const d = e.dataTransfer.getData('text/plain'); if (!d) return;
+    let si;
+    if (d[0]==='a'){ const k=+d.slice(1); si=ord.ans[k]; ord.ans.splice(k,1); }
+    else { si=+d.slice(1); ord.pool=ord.pool.filter(x=>x!==si); }
+    if (zone.dataset.zone==='pool'){ ord.pool.push(si); }
+    else {
+      const tgt = e.target.closest('[data-ans]');
+      let j = tgt ? +tgt.dataset.ans : ord.ans.length;
+      if (d[0]==='a' && tgt && +d.slice(1) < j) j--; // đã bỏ phần tử phía trước
+      ord.ans.splice(Math.min(j, ord.ans.length), 0, si);
+    }
+    drawOrder();
+  };
+  el.onchange = e => { if (e.target.id==='fTopic'){ topicId=e.target.value; draw(); } };
+  draw();
+}
+
+/* ==========================================================
+   2. NHẬN DIỆN ĐỀ
+   ========================================================== */
+function viewQuiz(el){
+  const labels = P.topics.map(topicLabel);
+  const pool = [];
+  P.topics.forEach(t => { pool.push({t, kind:'Viết', text:t.writingPrompt}); pool.push({t, kind:'Nói', text:t.speakingPrompt}); });
+  let q=null, answered=false, sc={c:0,t:0}, lastText='';
+  function next(){
+    let cand; do { cand = pick(pool); } while (pool.length>1 && cand.text===lastText);
+    lastText = cand.text;
+    const right = topicLabel(cand.t);
+    const opts = shuffle([right].concat(shuffle(labels.filter(l => l!==right)).slice(0,3)));
+    q = {...cand, right, opts}; answered=false; draw();
+  }
+  function draw(){
+    const all = prog('quiz',{c:0,t:0});
+    el.innerHTML = `<div class="row muted">Lượt này: <b>&nbsp;${sc.c}/${sc.t}</b>&nbsp;· Tổng: ${all.c}/${all.t}</div>
+      <div class="card prompt"><span class="tag">Đề ${q.kind}</span><p class="en">${esc(q.text)}</p></div>
+      <p><b>Đề này dùng [TOPIC] nào?</b></p>
+      <div class="opts">${q.opts.map((o,i) => `<button class="btn" data-o="${i}">${esc(o)}</button>`).join('')}</div>
+      <div id="qRes"></div>`;
+  }
+  el.onclick = e => {
+    const b = e.target.closest('[data-o]');
+    if (b && !answered){
+      answered = true;
+      const choice = q.opts[+b.dataset.o], good = choice===q.right;
+      sc.t++; if (good) sc.c++;
+      const all = prog('quiz',{c:0,t:0}); all.t++; if (good) all.c++; save();
+      $$('[data-o]', el).forEach(x => { const v=q.opts[+x.dataset.o]; if (v===q.right) x.classList.add('okb'); else if (x===b) x.classList.add('badb'); x.disabled=true; });
+      const why = q.t.useCustom
+        ? `Từ khóa <b>${esc(q.t.keyword)}</b> → Đề ${pad(q.t.id)} không dùng khung chung, phải học thuộc <b>bản riêng Đề ${pad(q.t.id)}</b>.`
+        : `Từ khóa <b>${esc(q.t.keyword)}</b> → Đề ${pad(q.t.id)}: [TOPIC] = <b>${esc(q.t.topic)}</b>`;
+      $('#qRes',el).innerHTML = `<div class="card" style="margin-top:14px"><div class="${good?'okt':'badt'}" style="font-size:22px">${good?'✔ Đúng rồi!':'✘ Chưa đúng'}</div><p style="margin:6px 0 12px">${why}</p><button class="btn pri" id="qNext">Câu tiếp →</button></div>`;
+      $('#qNext',el).focus();
+      return;
+    }
+    if (e.target.id==='qNext') next();
+  };
+  next();
+}
+
+/* ==========================================================
+   3. VIẾT ĐOẠN VĂN (Part 3)
+   ========================================================== */
+function hintHtml(item){
+  if (item.kind==='unseen') return `Đề lạ → lấy cụm sau “about”: [TOPIC] = <b>${esc(unseenTopic(item.u))}</b>. Bỏ câu ví dụ [EXAMPLE].`;
+  if (item.t.useCustom) return `Đề ${pad(item.t.id)} (<b>${esc(item.t.keyword)}</b>) <b>không dùng khung</b> – viết bản riêng đã học.`;
+  return `Từ khóa <b>${esc(item.t.keyword)}</b> → [TOPIC] = <b>${esc(item.t.topic)}</b><br>[EXAMPLE] = <i>${esc(item.t.example)}</i>`;
+}
+function gradeParagraph(text, item){
+  const phrases = phrasesFor(item.kind==='seen' ? item.t : null).map(p => ({p, ok:hasPhrase(text,p)}));
+  const nOk = phrases.filter(x=>x.ok).length;
+  const model = writingModel(item);
+  const d = diffHighlight(model, text);
+  return { phrases, nOk, pctPhr: Math.round(nOk/phrases.length*100), topicOk: mentionsTopic(text,item), words: wordCount(text), model, diff:d };
+}
+function viewPara(el, opts={}){
+  const items = paraItems();
+  let cur = opts.fixed || pick(items), last=null;
+  const dk = () => 'para_'+cur.key;
+  function wcHtml(n){ return `<span class="${n<P.minWords?'bad':'ok'}">${n} từ</span>${n<P.minWords?` <span class="muted">(cần ít nhất ${P.minWords})</span>`:' ✔'}`; }
+  function draw(){
+    const txt = store.drafts[dk()] || '';
+    el.innerHTML = `${opts.exam?'':`<div class="row"><select id="pSel" aria-label="Chọn đề">${items.map(i=>`<option value="${i.key}" ${i.key===cur.key?'selected':''}>${esc(i.title)}</option>`).join('')}</select><button class="btn" id="pRand">🎲 Bốc ngẫu nhiên</button></div>`}
+      <div class="card prompt"><span class="tag">${cur.kind==='unseen'?'Đề lạ':'Đề '+pad(cur.t.id)} · Viết Part 3</span><p class="en">${esc(cur.prompt)}</p>
+        <button class="btn sm ghost" id="pHint">💡 Gợi ý [TOPIC]</button><div id="pHintBox" class="hint" hidden>${hintHtml(cur)}</div></div>
+      <textarea id="pText" rows="11" lang="en" spellcheck="false" autocapitalize="sentences" placeholder="Viết đoạn văn tiếng Anh ở đây (ít nhất ${P.minWords} từ)…">${esc(txt)}</textarea>
+      <div class="wc" id="pWc">${wcHtml(wordCount(txt))}</div>
+      <div class="row"><button class="btn pri" id="pGrade">✅ Chấm</button><button class="btn ghost" id="pClear">🗑 Xóa bài</button></div>
+      <div id="pRes"></div>${examNextHtml(opts)}`;
+  }
+  function showResult(){
+    const text = $('#pText',el).value;
+    if (!text.trim()) return toast('Hãy viết bài trước khi chấm');
+    const g = gradeParagraph(text, cur);
+    const pr = prog('para',{n:0,best:0,done:[]}); pr.n++; pr.best=Math.max(pr.best,g.pctPhr); if(!pr.done.includes(cur.key)) pr.done.push(cur.key); save();
+    last = `Đoạn văn: ${g.nOk}/${g.phrases.length} cụm khung, ${g.words} từ, giống mẫu ${g.diff.pct}%`;
+    $('#pRes',el).innerHTML = `<div class="card"><h3>Kết quả</h3>
+        <div class="big-score">${g.nOk}/${g.phrases.length} ${cur.kind==='seen' && cur.t.useCustom ? 'cụm cấu trúc' : 'cụm khung'}</div>
+        <div class="chips">${g.phrases.map(x=>`<span class="chip ${x.ok?'ok':'bad'}">${x.ok?'✔':'✘'} ${esc(x.p)}</span>`).join('')}</div>
+        <ul class="checks">
+          <li>${g.topicOk?'<span class="okt">✔</span> Có nhắc đến chủ đề':'<span class="badt">✘</span> Chưa thấy chủ đề'} “${esc(topicPhrase(cur))}”</li>
+          <li>${g.words>=P.minWords?'<span class="okt">✔</span>':'<span class="badt">✘</span>'} Số từ: ${g.words} (cần ≥ ${P.minWords})</li>
+          <li>Giống bài mẫu: <b>${g.diff.pct}%</b> <span class="muted">(chữ tô xanh là phần trùng)</span></li>
+        </ul>
+        ${cur.kind==='seen' && cur.t.useCustom ? '<p class="hint">Đề này dùng <b>bản riêng</b>: chỉ kiểm tra các cụm cấu trúc chung, phần còn lại hãy so % giống với bài mẫu bên dưới.</p>' : ''}
+      </div>
+      <div class="cmp">
+        <div class="card"><h4>Bài của bạn</h4><div class="en">${g.diff.userHtml}</div></div>
+        <div class="card"><h4>Bài mẫu</h4>${ttsHtml(g.model)}<div class="en">${g.diff.modelHtml}</div></div>
+      </div>`;
+    populateVoices();
+    $('#pRes',el).scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  el.onclick = e => {
+    if (e.target.id==='pRand'){ cur = pick(items.filter(i=>i.key!==cur.key)); draw(); }
+    else if (e.target.id==='pHint'){ const b=$('#pHintBox',el); b.hidden=!b.hidden; }
+    else if (e.target.id==='pGrade') showResult();
+    else if (e.target.id==='pClear'){ if (confirm('Xóa bài đang viết?')){ delete store.drafts[dk()]; save(); draw(); } }
+    else if (e.target.closest('[data-next]')) opts.onNext(last || 'Đoạn văn: chưa chấm');
+  };
+  el.onchange = e => { if (e.target.id==='pSel'){ cur = items.find(i=>i.key===e.target.value); draw(); } };
+  el.oninput = e => {
+    if (e.target.id==='pText'){ store.drafts[dk()] = e.target.value; save(); $('#pWc',el).innerHTML = wcHtml(wordCount(e.target.value)); }
+  };
+  draw();
+}
+
+/* ==========================================================
+   4. NÓI (Part 2)
+   ========================================================== */
+function viewSpeak(el, opts={}){
+  let cur = opts.fixed || pick(P.topics);
+  let phase='idle', endAt=0, timer=null, last=null, ticked=new Set();
+  const PREP=180, SPEAK=120;
+  function stopTimer(){ clearInterval(timer); timer=null; }
+  addCleanup(stopTimer);
+
+  const fmt = s => `${Math.floor(s/60)}:${pad(s%60)}`;
+  function draw(){
+    const model = speakingModel(cur);
+    el.innerHTML = `${opts.exam?'':`<div class="row"><select id="sSel" aria-label="Chọn đề">${P.topics.map(t=>`<option value="${t.id}" ${t.id===cur.id?'selected':''}>Đề ${pad(t.id)} – ${esc(t.keyword)}</option>`).join('')}</select><button class="btn" id="sRand">🎲 Bốc ngẫu nhiên</button></div>`}
+      <div class="card prompt"><span class="tag">Đề ${pad(cur.id)} · Nói Part 2</span><p class="en">${esc(cur.speakingPrompt)}</p>
+        <button class="btn sm ghost" id="sHint">💡 Gợi ý</button><div id="sHintBox" class="hint" hidden>${cur.useCustom?`Đề ${pad(cur.id)} dùng <b>bản riêng</b>.`:`[TOPIC] = <b>${esc(cur.topic)}</b>`}<br>Ý thêm cho đề nói: <i>${esc(cur.speakingExtra)}</i></div></div>
+      <div class="card" id="sBox"></div>
+      <div id="sRes"></div>
+      <details class="card"><summary>📄 Bài mẫu khi nói</summary>${ttsHtml(model)}<p class="en" style="margin:0">${esc(model)}</p></details>
+      ${examNextHtml(opts)}`;
+    drawBox(); populateVoices();
+  }
+  function drawBox(){
+    const box = $('#sBox',el); if (!box) return;
+    const remain = phase==='prep'||phase==='speak' ? Math.max(0, Math.ceil((endAt-Date.now())/1000)) : (phase==='idle'?PREP:0);
+    let btns='', label='';
+    if (phase==='idle'){ label='Sẵn sàng'; btns=`<button class="btn pri" id="sStart">▶ Bắt đầu chuẩn bị (3 phút)</button><button class="btn" id="sSkip">🎤 Nói luôn</button>`; }
+    if (phase==='prep'){ label='⏳ Thời gian chuẩn bị'; btns=`<button class="btn pri" id="sSkip">⏭ Bỏ qua, nói luôn</button>`; }
+    if (phase==='speak'){ label='🎤 Nói to bài của bạn…'; btns=`<button class="btn pri" id="sStop">⏹ Xong</button>`; }
+    if (phase==='done'){ label='Hết giờ!'; btns=`<button class="btn pri" id="sAgain">🔁 Nói lại</button>`; }
+    box.innerHTML = `<div class="phase">${label}</div><div class="timer" id="sTime">${fmt(remain)}</div>
+      <div class="row" style="justify-content:center;margin:0">${btns}</div>`;
+  }
+  function tick(){
+    const remain = Math.max(0, Math.ceil((endAt-Date.now())/1000));
+    const t = $('#sTime',el); if (t) t.textContent = fmt(remain);
+    if (remain<=0){ if (phase==='prep') startSpeak(); else if (phase==='speak') stopSpeak(); }
+  }
+  function startPrep(){ phase='prep'; endAt=Date.now()+PREP*1000; stopTimer(); timer=setInterval(tick,250); drawBox(); }
+  function startSpeak(){ phase='speak'; endAt=Date.now()+SPEAK*1000; $('#sRes',el).innerHTML=''; stopTimer(); timer=setInterval(tick,250); drawBox(); }
+  function stopSpeak(){
+    phase='done'; stopTimer(); ticked=new Set();
+    const sp = prog('speak',{n:0,best:0}); sp.n++; save();
+    drawBox(); showResult();
+  }
+  // Tự đánh giá: tích các cụm khung mình đã nói được
+  function showResult(){
+    const n = ticked.size, pct = Math.round(n/phrasesFor(cur).length*100);
+    last = `Nói: tự đánh giá ${n}/${phrasesFor(cur).length} cụm khung (${pct}%)`;
+    $('#sRes',el).innerHTML = `<div class="card"><h3>Tự đánh giá</h3>
+      <p class="muted" style="margin-top:0">Tích vào những cụm bạn đã nói được:</p>
+      ${phrasesFor(cur).map((p,i)=>`<label class="chk"><input type="checkbox" data-kp="${i}" ${ticked.has(i)?'checked':''}> <span class="en" style="font-size:18px">${esc(p)}</span></label>`).join('')}
+      <div class="big-score" id="sScore" style="margin-top:10px">${n}/${phrasesFor(cur).length} cụm · ${pct}%</div></div>`;
+  }
+  el.onclick = e => {
+    const id = e.target.id;
+    if (id==='sRand'){ stopTimer(); phase='idle'; cur = pick(P.topics.filter(t=>t.id!==cur.id)); draw(); }
+    else if (id==='sHint'){ const b=$('#sHintBox',el); b.hidden=!b.hidden; }
+    else if (id==='sStart') startPrep();
+    else if (id==='sSkip') startSpeak();
+    else if (id==='sStop') stopSpeak();
+    else if (id==='sAgain'){ phase='idle'; $('#sRes',el).innerHTML=''; drawBox(); }
+    else if (e.target.closest('[data-next]')){ stopTimer(); opts.onNext(last || 'Nói: chưa làm'); }
+  };
+  el.onchange = e => {
+    if (e.target.id==='sSel'){ stopTimer(); phase='idle'; cur = P.topics.find(t=>String(t.id)===e.target.value); draw(); }
+    if (e.target.dataset.kp!=null){
+      const i=+e.target.dataset.kp; if (e.target.checked) ticked.add(i); else ticked.delete(i);
+      const n=ticked.size, pct=Math.round(n/phrasesFor(cur).length*100);
+      $('#sScore',el).textContent = `${n}/${phrasesFor(cur).length} cụm · ${pct}%`;
+      last = `Nói: tự đánh giá ${n}/${phrasesFor(cur).length} cụm khung (${pct}%)`;
+      const sp = prog('speak',{n:0,best:0}); if (pct>sp.best){ sp.best=pct; save(); }
+    }
+  };
+  draw();
+}
+
+/* ==========================================================
+   5. VIẾT EMAIL (Part 2)
+   ========================================================== */
+function recipientOf(p){
+  if (p.style==='formal_hr') return {};
+  const m1 = p.instruction.match(/\b(Mr|Ms|Mrs)\.\s+([A-Z][a-z]+)/); if (m1) return {title:m1[1], surname:m1[2]};
+  const m2 = p.instruction.match(/friend,\s+([A-Z][a-z]+)/); if (m2) return {name:m2[1]};
+  const first = p.modelAnswer.split('\n')[0];
+  const m3 = first.match(/^Dear (Mr|Ms|Mrs)\.\s+([A-Za-z]+)/); if (m3) return {title:m3[1], surname:m3[2], fromModel:true};
+  const m4 = first.match(/^Hi\s+([A-Za-z]+)/); if (m4) return {name:m4[1], fromModel:true};
+  return {};
+}
+function emailParts(p){
+  const r = recipientOf(p), s = E.styles[p.style];
+  let opening = s.opening.split('[PURPOSE]').join(p.purpose);
+  if (r.name) opening = opening.split('[NAME]').join(r.name);
+  if (r.surname) opening = opening.split('[SURNAME]').join(r.surname);
+  if (r.title && r.title!=='Mr') opening = opening.replace('Mr.', r.title+'.');
+  return { r, s, opening, closing: s.closing };
+}
+function bulletRuleIdx(b){
+  const t = b.toLowerCase(), out = [];
+  const add = i => { if (!out.includes(i)) out.push(i); };
+  if (/^explain your plan/.test(t)) add(3);
+  if (/^invite|\binvit/.test(t)) add(2);
+  if (/^recommend/.test(t)) add(7);
+  if (/time off|permission|desire to have/.test(t)) add(6);
+  if (/ask if (he|she) (can|could)|\bif (he|she) could\b/.test(t)) add(1);
+  else if (/\bask\b|^discuss/.test(t) && !/asking for his approval/.test(t)) add(0);
+  if (/thank|appreciation|gratitude/.test(t)) add(5);
+  if (!out.length || /^(mention|introduce|begin|start|share|provide|assure)/.test(t)) add(4);
+  return out;
+}
+function gradeEmail(p, f){
+  const {r} = emailParts(p);
+  const greet = (f.greet||'').trim(), close = (f.close||'').trim();
+  const bullets = p.bullets.map((_,i)=>(f['b'+i]||'').trim());
+  const full = [greet].concat(bullets, [close]).join('\n');
+  const checks = [];
+  let gOk, gMsg;
+  if (p.style==='friendly'){ gOk = r.name ? new RegExp('^hi\\s+'+r.name+'\\b','i').test(greet) : /^hi\s+\w+/i.test(greet); gMsg = `Lời chào thân mật: “Hi ${r.name||'…'},”`; }
+  else if (p.style==='formal'){ gOk = new RegExp('^dear\\s+(mr|ms|mrs)\\.?\\s+'+(r.surname||'\\w+')+'\\b','i').test(greet); gMsg = `Lời chào trang trọng: “Dear ${r.title||'Mr'}. ${r.surname||'…'},”`; }
+  else { gOk = /^dear\s+hr\s+manager/i.test(greet); gMsg = 'Không biết tên → “Dear HR Manager,”'; }
+  checks.push({ok:gOk, msg:gMsg});
+  checks.push({ok: hasPhrase(greet,'I am writing to'), msg:'Câu mở đầu có “I am writing to …”'});
+  if (p.style==='friendly') checks.push({ok: hasPhrase(close,'Let me know'), msg:'Câu kết thân mật: “Let me know!”'});
+  else checks.push({ok: hasPhrase(close,'Thank you for your kind consideration'), msg:'Câu kết trang trọng: “Thank you for your kind consideration.”'});
+  const sign = p.style==='friendly' ? 'Best wishes' : p.style==='formal' ? 'Yours sincerely' : 'Yours faithfully';
+  const lines = close.split('\n').map(x=>x.trim()).filter(Boolean);
+  const si = lines.findIndex(l => hasPhrase(l, sign));
+  let signMsg = `Ký tên đúng kiểu: “${sign},” rồi xuống dòng ghi tên`;
+  if (si<0){
+    if (p.style==='formal_hr' && hasPhrase(close,'Yours sincerely')) signMsg += ' (không biết tên người nhận thì dùng Yours faithfully)';
+    if (p.style==='formal' && hasPhrase(close,'Yours faithfully')) signMsg += ' (biết tên người nhận thì dùng Yours sincerely)';
+    if (p.style!=='friendly' && hasPhrase(close,'Best wishes')) signMsg += ' (Best wishes chỉ dùng cho bạn bè)';
+  }
+  checks.push({ok: si>=0 && si<lines.length-1, msg:signMsg});
+  const filled = bullets.filter(Boolean).length;
+  checks.push({ok: filled===bullets.length, msg:`Viết đủ ${bullets.length} ý theo gạch đầu dòng (đã viết ${filled})`});
+  const words = wordCount(full);
+  checks.push({ok: words>=E.minWords, msg:`Tổng số từ: ${words} (cần ≥ ${E.minWords})`});
+  return { checks, full, words, nOk: checks.filter(c=>c.ok).length };
+}
+function viewEmail(el, opts={}){
+  let cur = opts.fixed || pick(E.prompts), answered=null, hideStep2=false, last=null;
+  const dk = () => 'email_'+cur.id;
+  function draft(){ return store.drafts[dk()] || (store.drafts[dk()] = {}); }
+  function draw(){
+    const p = cur, {r, s, opening, closing} = emailParts(p), d = draft();
+    const isFriendly = p.style==='friendly';
+    el.innerHTML = `${opts.exam?'':`<div class="row"><select id="eSel" aria-label="Chọn đề email">${E.prompts.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>Email ${pad(x.id)} – ${esc(x.situation.replace(/^You want to /,'').slice(0,48))}…</option>`).join('')}</select><button class="btn" id="eRand">🎲 Bốc ngẫu nhiên</button></div>`}
+      <div class="card prompt"><span class="tag">Email ${pad(p.id)} · Viết Part 2</span>
+        <p class="en">${esc(p.situation)}</p><p class="en"><b>${esc(p.instruction)}:</b></p>
+        <ul class="en" style="margin:0;padding-left:22px">${p.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>
+      <div class="card"><h3>Bước 1. Thư thân mật hay trang trọng?</h3>
+        <p class="muted" style="margin-top:0">Nhìn người nhận trong câu “Write an email to …”.</p>
+        <div class="row" style="margin:0"><button class="btn" data-sty="friendly">😊 Thân mật</button><button class="btn" data-sty="formal">🎩 Trang trọng</button></div>
+        <div id="eS1"></div></div>
+      <div id="eRest" ${answered?'':'hidden'}>
+        <div class="card"><h3>Bước 2. Câu mở đầu & câu kết (${isFriendly?'thân mật':'trang trọng'})</h3>
+          <div id="eS2" ${hideStep2?'hidden':''}>
+            <div class="en pre card" style="background:var(--i1);margin-bottom:8px">${esc(opening)}</div>
+            <p class="muted" style="margin:4px 0">… mỗi gạch đầu dòng viết 1 câu …</p>
+            <div class="en pre card" style="background:var(--i2);margin-bottom:8px">${esc(closing)}</div>
+            ${r.fromModel ? `<p class="hint">Đề không cho tên người nhận – bài mẫu dùng tên “${esc(r.title?r.title+'. '+r.surname:r.name)}”. Khi thi, dùng tên thật của thầy/cô.</p>` : ''}
+          </div>
+          <button class="btn sm" id="eHide">${hideStep2?'👀 Hiện lại':'🙈 Che lại để tự viết'}</button></div>
+        <div class="card"><h3>Bước 3. Viết thư</h3>
+          <label class="lb" for="f_greet">Lời chào + câu mở đầu</label>
+          <textarea id="f_greet" data-f="greet" rows="3" lang="en" spellcheck="false" placeholder="${isFriendly?'Hi …,':'Dear …,'}">${esc(d.greet||'')}</textarea>
+          ${p.bullets.map((b,i)=>`<div class="bullet"><div class="en">• ${esc(b)}</div>
+            <textarea data-f="b${i}" rows="2" lang="en" spellcheck="false" placeholder="Viết 1 câu cho ý này">${esc(d['b'+i]||'')}</textarea>
+            <button class="btn sm ghost" data-hint="${i}">💡 Gợi ý</button>
+            <div class="hint" id="eh${i}" hidden>${bulletRuleIdx(b).map(k=>`<b>${esc(E.bulletRules[k].startsWith)}</b> → ${esc(E.bulletRules[k].pattern)}`).join('<br>')}</div></div>`).join('')}
+          <label class="lb" for="f_close">Câu kết + ký tên</label>
+          <textarea id="f_close" data-f="close" rows="3" lang="en" spellcheck="false" placeholder="${isFriendly?'Let me know!':'Thank you for your kind consideration.'}">${esc(d.close||'')}</textarea>
+          <div class="wc" id="eWc"></div>
+          <div class="row"><button class="btn pri" id="eGrade">✅ Chấm</button><button class="btn ghost" id="eClear">🗑 Xóa bài</button></div>
+        </div>
+      </div>
+      <div id="eRes"></div>${examNextHtml(opts)}`;
+    if (answered) showStep1();
+    updWc();
+  }
+  function updWc(){
+    const d = draft(); const w = wordCount([d.greet||''].concat(cur.bullets.map((_,i)=>d['b'+i]||''),[d.close||'']).join(' '));
+    const n = $('#eWc',el); if (n){ n.className = 'wc '+(w<E.minWords?'bad':'ok'); n.textContent = `${w} từ` + (w<E.minWords?` (cần ít nhất ${E.minWords})`:' ✔'); }
+  }
+  function showStep1(){
+    const right = cur.style==='friendly' ? 'friendly' : 'formal', good = answered===right;
+    $$('[data-sty]',el).forEach(b => { b.classList.toggle('okb', b.dataset.sty===right); b.classList.toggle('badb', b.dataset.sty===answered && !good); });
+    $('#eS1',el).innerHTML = `<p style="margin:10px 0 0"><span class="${good?'okt':'badt'}">${good?'✔ Đúng!':'✘ Chưa đúng.'}</span> Đây là thư <b>${right==='friendly'?'thân mật':'trang trọng'}</b> – dùng cho ${esc(E.styles[cur.style].for)}.</p>`;
+  }
+  el.onclick = e => {
+    const b = e.target.closest('[data-sty]');
+    if (b){ answered = b.dataset.sty; showStep1(); $('#eRest',el).hidden=false; return; }
+    const h = e.target.closest('[data-hint]'); if (h){ const x=$('#eh'+h.dataset.hint,el); x.hidden=!x.hidden; return; }
+    const id = e.target.id;
+    if (id==='eRand'){ cur = pick(E.prompts.filter(x=>x.id!==cur.id)); answered=null; hideStep2=false; draw(); }
+    else if (id==='eHide'){ hideStep2=!hideStep2; $('#eS2',el).hidden=hideStep2; e.target.textContent = hideStep2?'👀 Hiện lại':'🙈 Che lại để tự viết'; }
+    else if (id==='eClear'){ if (confirm('Xóa bài đang viết?')){ store.drafts[dk()]={}; save(); $('#eRes',el).innerHTML=''; draw(); } }
+    else if (id==='eGrade'){
+      const g = gradeEmail(cur, draft());
+      const em = prog('email',{n:0,done:[]}); em.n++; if(!em.done.includes(cur.id)) em.done.push(cur.id); save();
+      last = `Email: đạt ${g.nOk}/${g.checks.length} tiêu chí, ${g.words} từ`;
+      const d = diffHighlight(cur.modelAnswer, g.full);
+      $('#eRes',el).innerHTML = `<div class="card"><h3>Kết quả</h3><div class="big-score">${g.nOk}/${g.checks.length} tiêu chí</div>
+        <ul class="checks">${g.checks.map(c=>`<li>${c.ok?'<span class="okt">✔</span>':'<span class="badt">✘</span>'} ${esc(c.msg)}</li>`).join('')}</ul></div>
+        <div class="cmp"><div class="card"><h4>Thư của bạn</h4><div class="en">${d.userHtml}</div></div>
+        <div class="card"><h4>Bài mẫu</h4>${ttsHtml(cur.modelAnswer.replace(/\n/g,' '))}<div class="en">${d.modelHtml}</div></div></div>`;
+      populateVoices();
+      $('#eRes',el).scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    else if (e.target.closest('[data-next]')) opts.onNext(last || 'Email: chưa chấm');
+  };
+  el.onchange = e => { if (e.target.id==='eSel'){ cur = E.prompts.find(x=>String(x.id)===e.target.value); answered=null; hideStep2=false; draw(); } };
+  el.oninput = e => { const f = e.target.dataset.f; if (f){ draft()[f] = e.target.value; save(); updWc(); } };
+  draw();
+}
+
+/* ==========================================================
+   6. THI THỬ
+   ========================================================== */
+function viewExam(el){
+  const seen = paraItems().filter(i=>i.kind==='seen');
+  const picks = { email: pick(E.prompts), para: pick(seen) };
+  picks.speak = pick(P.topics.filter(t => t.id!==picks.para.t.id));
+  const steps = [['email','Email',viewEmail],['para','Đoạn văn',viewPara],['speak','Nói',viewSpeak]];
+  const results = {};
+  function go(i){
+    runCleanup();
+    const stepper = `<div class="stepper">${steps.map((s,k)=>`<div class="${k<i?'dn':k===i?'on':''}">${k+1}. ${s[1]}</div>`).join('')}</div>`;
+    if (i>=steps.length){
+      const ex = prog('exam',{n:0}); ex.n++; save();
+      el.innerHTML = stepper + `<div class="card"><h3>🎉 Hoàn thành bài thi thử!</h3><ul class="checks">${steps.map(s=>`<li>${esc(results[s[0]]||'')}</li>`).join('')}</ul>
+        <div class="row" style="margin:12px 0 0"><button class="btn pri" id="xAgain">🔁 Thi thử đề khác</button><a class="btn" href="#home" style="text-decoration:none;display:inline-flex;align-items:center">🏠 Trang chủ</a></div></div>`;
+      $('#xAgain',el).onclick = () => viewExam(el);
+      return;
+    }
+    el.innerHTML = stepper + '<div id="xBody"></div>';
+    const body = $('#xBody',el);
+    const [k,,fn] = steps[i];
+    const fixed = k==='para' ? picks.para : picks[k];
+    fn(body, { exam:true, fixed, onNext: res => { results[k]=res; go(i+1); window.scrollTo(0,0); } });
+  }
+  el.innerHTML = `<div class="card"><h3>Bài thi thử gồm 3 phần</h3>
+    <ol style="margin:0;padding-left:22px"><li>Viết email: <b>Email ${pad(picks.email.id)}</b></li><li>Viết đoạn văn: <b>Đề ${pad(picks.para.t.id)}</b></li><li>Nói: <b>Đề ${pad(picks.speak.id)}</b> (3 phút chuẩn bị + 2 phút nói)</li></ol>
+    <p class="muted">Làm lần lượt, chấm xong bấm “Phần tiếp theo”.</p>
+    <button class="btn pri" id="xStart">▶ Bắt đầu</button></div>`;
+  $('#xStart',el).onclick = () => go(0);
+}
+
+/* ==========================================================
+   TRANG CHỦ + ĐIỀU HƯỚNG
+   ========================================================== */
+function daysToExam(){
+  const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let ex = new Date(now.getFullYear(), 11, 12); if (ex < today) ex = new Date(now.getFullYear()+1, 11, 12);
+  return Math.round((ex - today)/86400000);
+}
+function viewHome(el){
+  const q=prog('quiz',{c:0,t:0}), f=prog('fill2',{}), pa=prog('para',{n:0,best:0,done:[]}), em=prog('email',{n:0,done:[]}), sp=prog('speak',{n:0,best:0}), ex=prog('exam',{n:0});
+  const d = daysToExam();
+  el.innerHTML = `<div class="card count">${d===0?'🔥 Hôm nay thi! Cố lên!':`Còn <big>${d}</big> ngày đến ngày thi 12/12`}
+      <div class="muted" style="font-size:17px;font-weight:400">Học 1 khung – dùng cho mọi đề Viết Part 3 và Nói Part 2.</div></div>
+    <div class="tiles">
+      <a class="tile" href="#frame"><div class="ic">📖</div><b>1. Học thuộc khung</b><span>Khung chung + bản riêng Đề 01, 02, 10 · điền từ · ghép câu${f.gen&&f.gen[3]!=null?` · khung mức 3: ${f.gen[3]}%`:''}</span></a>
+      <a class="tile" href="#quiz"><div class="ic">🎯</div><b>2. Nhận diện đề</b><span>Chọn [TOPIC] đúng · ${q.t?`đúng ${q.c}/${q.t}`:'chưa làm'}</span></a>
+      <a class="tile" href="#para"><div class="ic">✍️</div><b>3. Viết đoạn văn</b><span>Part 3 · ${pa.n?`${pa.done.length} đề đã viết, tốt nhất ${pa.best}% cụm khung`:'chưa làm'}</span></a>
+      <a class="tile" href="#speak"><div class="ic">🎤</div><b>4. Nói</b><span>Part 2 · 3 phút + 2 phút · ${sp.n?`${sp.n} lần, tự đánh giá tốt nhất ${sp.best}%`:'chưa làm'}</span></a>
+      <a class="tile" href="#email"><div class="ic">✉️</div><b>5. Viết email</b><span>Part 2 · ${em.n?`${em.done.length}/${E.prompts.length} đề đã viết`:'chưa làm'}</span></a>
+      <a class="tile" href="#exam"><div class="ic">📝</div><b>6. Thi thử</b><span>Email + đoạn văn + nói · ${ex.n?`đã thi ${ex.n} lần`:'chưa làm'}</span></a>
+    </div>
+    <p class="muted" style="font-size:15px;margin-top:20px">Tiến độ và bài viết được lưu trong trình duyệt của máy này.</p>`;
+}
+const VIEWS = {
+  home:['Luyện khung B1', viewHome], frame:['Học thuộc khung', viewFrame], quiz:['Nhận diện đề', viewQuiz],
+  para:['Viết đoạn văn (Part 3)', viewPara], speak:['Nói (Part 2)', viewSpeak], email:['Viết email (Part 2)', viewEmail], exam:['Thi thử', viewExam]
+};
+function route(){
+  runCleanup();
+  const k = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'home';
+  const [title, fn] = VIEWS[k];
+  $('#title').textContent = title; document.title = k==='home' ? 'Luyện khung B1' : title+' · Luyện khung B1';
+  $('#back').hidden = k==='home';
+  const el = document.createElement('div');
+  $('#main').replaceChildren(el);
+  fn(el);
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
