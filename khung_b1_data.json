@@ -73,7 +73,8 @@
     "example": "For example, I practise English on my phone every day.",
     "speakingExtra": "Last week, I saw a video about Duolingo on TikTok.",
     "speakingPrompt": "Describe something very interesting on social media. You should say: when it was; where you saw it; what you saw; and explain why you think it was interesting.",
-    "writingPrompt": "Write a paragraph about something you found very interesting on the Internet."
+    "writingPrompt": "Write a paragraph about something you found very interesting on the Internet.",
+    "reason2Override": "After a long day of studying, I feel tired, but Duolingo lessons are like small games, so they make me feel happy and comfortable."
    },
    {
     "id": 7,
@@ -82,7 +83,8 @@
     "example": "For example, I can watch Hollywood films in English.",
     "speakingExtra": "My favourite subject is English. I started learning it at primary school.",
     "speakingPrompt": "Talk about your favourite subject. You should say: what subject it is; when you started studying it; why you like it; how important it is to your life.",
-    "writingPrompt": "Write a paragraph about your favourite subject."
+    "writingPrompt": "Write a paragraph about your favourite subject.",
+    "reason2Override": "After a long day of studying, I feel tired, but watching films and listening to songs in English makes me feel happy and comfortable."
    },
    {
     "id": 8,
@@ -127,58 +129,33 @@
   "unseenTopicRule": "Lấy cụm sau chữ \"about\" làm [TOPIC], ví dụ \"your best friend\" → \"My best friend\"."
  },
  "email": {
-  "minWords": 35,
-  "styles": {
+  "method": "Email đơn giản: 1 khung cố định + 2 quy tắc",
+  "template": "[Hi / Dear] [NAME],\nI hope you are well. I am writing to you about [TOPIC].\n(mỗi gạch đầu dòng = 1 câu)\nI hope to hear from you soon.\n[Best wishes / Yours sincerely],\nDoanh",
+  "styleRule": {
    "friendly": {
-    "for": "bạn bè (George, Sarah, John, Emma)",
-    "opening": "Hi [NAME],\nHope you are well! I am writing to [PURPOSE].",
-    "closing": "Let me know!\nBest wishes,\nDoanh"
+    "who": "bạn bè (George, Sarah, John, Emma)",
+    "greeting": "Hi",
+    "closing": "Best wishes,"
    },
    "formal": {
-    "for": "Mr./Ms. + họ (hàng xóm, thầy cô, sếp, chủ nhà)",
-    "opening": "Dear Mr. [SURNAME],\nI am writing to [PURPOSE].",
-    "closing": "Thank you for your kind consideration.\nYours sincerely,\nDoanh"
-   },
-   "formal_hr": {
-    "for": "Dear HR Manager (không biết tên)",
-    "opening": "Dear HR Manager,\nI am writing to [PURPOSE].",
-    "closing": "Thank you for your kind consideration.\nYours faithfully,\nDoanh"
+    "who": "Mr./thầy cô/sếp/chủ nhà/HR",
+    "greeting": "Dear",
+    "closing": "Yours sincerely,"
    }
   },
   "bulletRules": [
    {
-    "startsWith": "Ask (where/how/what/which)",
-    "pattern": "Could you tell me + phần còn lại?"
+    "when": "gạch đầu dòng có chữ Ask / asking",
+    "write": "Could you + phần còn lại?",
+    "note": "Nếu hỏi người kia có muốn không thì dùng: Would you like to …?"
    },
    {
-    "startsWith": "Ask if he/she can",
-    "pattern": "I was wondering if you could + phần còn lại."
-   },
-   {
-    "startsWith": "Invite",
-    "pattern": "I would like to invite you to + sự kiện."
-   },
-   {
-    "startsWith": "Explain your plan",
-    "pattern": "I am planning to + kế hoạch."
-   },
-   {
-    "startsWith": "Mention / State / Explain (về bạn)",
-    "pattern": "I + điều đó (I am interested in… / I heard that…)."
-   },
-   {
-    "startsWith": "Thank / Express appreciation",
-    "pattern": "Thank you very much for + việc đó."
-   },
-   {
-    "startsWith": "Ask for permission / time off",
-    "pattern": "I would like to ask for permission to + việc đó."
-   },
-   {
-    "startsWith": "Recommend",
-    "pattern": "I think you should + việc đó."
+    "when": "tất cả gạch khác (Invite, Explain, Mention, State, Thank, Introduce, Recommend, Discuss…)",
+    "write": "I would like to + động từ của gạch đó",
+    "note": "Mention/State/Explain về mình → I would like to tell you that …"
    }
   ],
+  "minWords": 35,
   "prompts": [
    {
     "id": 1,
@@ -190,8 +167,14 @@
      "Ask what time the store opens and closes."
     ],
     "style": "friendly",
-    "purpose": "ask you about buying clothes in the city",
-    "modelAnswer": "Hi George,\nHope you are well! I am writing to ask you about buying clothes in the city.\nCould you tell me where to buy cheap clothes?\nCould you tell me how to get there?\nCould you tell me what time the store opens and closes?\nLet me know!\nBest wishes,\nDoanh"
+    "recipient": "George",
+    "topic": "buying clothes",
+    "bulletAnswers": [
+     "Could you tell me where to buy cheap clothes?",
+     "Could you tell me how to get there?",
+     "Could you tell me what time the store opens and closes?"
+    ],
+    "modelAnswer": "Hi George,\nI hope you are well. I am writing to you about buying clothes.\nCould you tell me where to buy cheap clothes?\nCould you tell me how to get there?\nCould you tell me what time the store opens and closes?\nI hope to hear from you soon.\nBest wishes,\nDoanh"
    },
    {
     "id": 2,
@@ -203,8 +186,14 @@
      "Ask if she can help with decorations or food."
     ],
     "style": "friendly",
-    "purpose": "tell you about a surprise birthday party",
-    "modelAnswer": "Hi Sarah,\nHope you are well! I am writing to tell you about a surprise birthday party.\nI am planning to organize a surprise birthday party for Mark next Saturday.\nI would like to invite you to the party.\nI was wondering if you could help with decorations or food.\nLet me know!\nBest wishes,\nDoanh"
+    "recipient": "Sarah",
+    "topic": "a birthday party",
+    "bulletAnswers": [
+     "I would like to tell you about my plan for a surprise birthday party for Mark.",
+     "I would like to invite you to the party.",
+     "Could you help me with decorations or food?"
+    ],
+    "modelAnswer": "Hi Sarah,\nI hope you are well. I am writing to you about a birthday party.\nI would like to tell you about my plan for a surprise birthday party for Mark.\nI would like to invite you to the party.\nCould you help me with decorations or food?\nI hope to hear from you soon.\nBest wishes,\nDoanh"
    },
    {
     "id": 3,
@@ -216,8 +205,14 @@
      "Discuss possible dates and destination ideas."
     ],
     "style": "friendly",
-    "purpose": "invite you on a weekend city break",
-    "modelAnswer": "Hi Sarah,\nHope you are well! I am writing to invite you on a weekend city break.\nI am planning to go on a weekend city break with my friends.\nI would like to invite you to join us.\nCould you tell me which dates are good for you? Do you prefer Paris or London?\nLet me know!\nBest wishes,\nDoanh"
+    "recipient": "Sarah",
+    "topic": "a weekend city break",
+    "bulletAnswers": [
+     "I would like to tell you about my plan for a weekend city break.",
+     "I would like to invite you to join me and my friends.",
+     "I would like to discuss possible dates and places with you."
+    ],
+    "modelAnswer": "Hi Sarah,\nI hope you are well. I am writing to you about a weekend city break.\nI would like to tell you about my plan for a weekend city break.\nI would like to invite you to join me and my friends.\nI would like to discuss possible dates and places with you.\nI hope to hear from you soon.\nBest wishes,\nDoanh"
    },
    {
     "id": 4,
@@ -229,8 +224,14 @@
      "Recommend that John read it and ask if he'd like to borrow your copy."
     ],
     "style": "friendly",
-    "purpose": "tell you about a great book",
-    "modelAnswer": "Hi John,\nHope you are well! I am writing to tell you about a great book.\nI would like to tell you about \"The Hobbit\" by J.R.R. Tolkien.\nI enjoyed it because the story is very exciting.\nI think you should read it. Would you like to borrow my copy?\nLet me know!\nBest wishes,\nDoanh"
+    "recipient": "John",
+    "topic": "a great book",
+    "bulletAnswers": [
+     "I would like to introduce the book \"The Hobbit\" by J.R.R. Tolkien.",
+     "I would like to tell you that I enjoyed it because the story is very exciting.",
+     "I would like to recommend it to you. Would you like to borrow my copy?"
+    ],
+    "modelAnswer": "Hi John,\nI hope you are well. I am writing to you about a great book.\nI would like to introduce the book \"The Hobbit\" by J.R.R. Tolkien.\nI would like to tell you that I enjoyed it because the story is very exciting.\nI would like to recommend it to you. Would you like to borrow my copy?\nI hope to hear from you soon.\nBest wishes,\nDoanh"
    },
    {
     "id": 5,
@@ -242,8 +243,14 @@
      "Ask if he could share some tips or advice to help you with your garden."
     ],
     "style": "formal",
-    "purpose": "ask for your advice on gardening",
-    "modelAnswer": "Dear Mr. Smith,\nI am writing to ask for your advice on gardening.\nI am very interested in gardening.\nI have heard that you are an experienced gardener.\nI was wondering if you could share some tips to help me with my garden.\nThank you for your kind consideration.\nYours sincerely,\nDoanh"
+    "recipient": "Mr. Smith",
+    "topic": "gardening",
+    "bulletAnswers": [
+     "I would like to tell you that I am interested in gardening.",
+     "I would like to tell you that I have heard you are an experienced gardener.",
+     "Could you share some tips to help me with my garden?"
+    ],
+    "modelAnswer": "Dear Mr. Smith,\nI hope you are well. I am writing to you about gardening.\nI would like to tell you that I am interested in gardening.\nI would like to tell you that I have heard you are an experienced gardener.\nCould you share some tips to help me with my garden?\nI hope to hear from you soon.\nYours sincerely,\nDoanh"
    },
    {
     "id": 6,
@@ -254,9 +261,15 @@
      "State that you heard about the job opening and would like more details.",
      "Ask for information regarding job responsibilities, qualifications, and the application process."
     ],
-    "style": "formal_hr",
-    "purpose": "ask about the job opening at your company",
-    "modelAnswer": "Dear HR Manager,\nI am writing to ask about the job opening at your company.\nMy name is Doanh, and I am very interested in your company.\nI heard about the job opening and I would like more details.\nCould you tell me about the job responsibilities, qualifications and the application process?\nThank you for your kind consideration.\nYours faithfully,\nDoanh"
+    "style": "formal",
+    "recipient": "HR Manager",
+    "topic": "the job opening",
+    "bulletAnswers": [
+     "I would like to introduce myself. My name is Doanh, and I am interested in your company.",
+     "I would like to tell you that I heard about the job opening and I would like more details.",
+     "Could you tell me about the job responsibilities, qualifications and the application process?"
+    ],
+    "modelAnswer": "Dear HR Manager,\nI hope you are well. I am writing to you about the job opening.\nI would like to introduce myself. My name is Doanh, and I am interested in your company.\nI would like to tell you that I heard about the job opening and I would like more details.\nCould you tell me about the job responsibilities, qualifications and the application process?\nI hope to hear from you soon.\nYours sincerely,\nDoanh"
    },
    {
     "id": 7,
@@ -269,8 +282,15 @@
      "Conclude by thanking them again for their help."
     ],
     "style": "formal",
-    "purpose": "thank you for your English lessons",
-    "modelAnswer": "Dear Mr. Davis,\nI am writing to thank you for your English lessons.\nI am a student in your B1 English class.\nThank you very much for your teaching and support.\nNow my speaking is better and I know more words.\nThank you again for your help.\nYours sincerely,\nDoanh"
+    "recipient": "Mr. Davis",
+    "topic": "my English class",
+    "bulletAnswers": [
+     "I would like to tell you that I am a student in your B1 English class.",
+     "I would like to thank you for your teaching and support.",
+     "I would like to tell you that my speaking is better and I know more words now.",
+     "I would like to thank you again for your help."
+    ],
+    "modelAnswer": "Dear Mr. Davis,\nI hope you are well. I am writing to you about my English class.\nI would like to tell you that I am a student in your B1 English class.\nI would like to thank you for your teaching and support.\nI would like to tell you that my speaking is better and I know more words now.\nI would like to thank you again for your help.\nI hope to hear from you soon.\nYours sincerely,\nDoanh"
    },
    {
     "id": 8,
@@ -283,8 +303,15 @@
      "Express your hope that she can attend and join you in supporting the cause."
     ],
     "style": "friendly",
-    "purpose": "invite you to a charity event",
-    "modelAnswer": "Hi Emma,\nHope you are well! I am writing to invite you to a charity event.\nI would like to invite you to a charity event.\nThe purpose is to raise money for homeless animals, and it is very important to me.\nIt is on Saturday at 9 a.m. in Central Park.\nI hope you can come and support it!\nBest wishes,\nDoanh"
+    "recipient": "Emma",
+    "topic": "a charity event",
+    "bulletAnswers": [
+     "I would like to tell you about a charity event.",
+     "I would like to tell you that it is to raise money for homeless animals.",
+     "I would like to tell you that it is on Saturday at 9 a.m. in Central Park.",
+     "I would like to invite you to come and support it."
+    ],
+    "modelAnswer": "Hi Emma,\nI hope you are well. I am writing to you about a charity event.\nI would like to tell you about a charity event.\nI would like to tell you that it is to raise money for homeless animals.\nI would like to tell you that it is on Saturday at 9 a.m. in Central Park.\nI would like to invite you to come and support it.\nI hope to hear from you soon.\nBest wishes,\nDoanh"
    },
    {
     "id": 9,
@@ -297,8 +324,15 @@
      "Conclude by expressing your gratitude for considering your request."
     ],
     "style": "formal",
-    "purpose": "ask for a few days off",
-    "modelAnswer": "Dear Mr. Johnson,\nI am writing to ask for a few days off.\nI have an important family event: my sister's wedding.\nI would like to ask for permission to take leave from 12th to 14th October.\nI will finish all my reports before I leave.\nThank you for your kind consideration.\nYours sincerely,\nDoanh"
+    "recipient": "Mr. Johnson",
+    "topic": "a few days off",
+    "bulletAnswers": [
+     "I would like to tell you that I have an important family event.",
+     "I would like to ask for a few days off from 12th to 14th October for my sister's wedding.",
+     "I would like to tell you that I will finish all my reports before I leave.",
+     "I would like to thank you for considering my request."
+    ],
+    "modelAnswer": "Dear Mr. Johnson,\nI hope you are well. I am writing to you about a few days off.\nI would like to tell you that I have an important family event.\nI would like to ask for a few days off from 12th to 14th October for my sister's wedding.\nI would like to tell you that I will finish all my reports before I leave.\nI would like to thank you for considering my request.\nI hope to hear from you soon.\nYours sincerely,\nDoanh"
    },
    {
     "id": 10,
@@ -311,8 +345,15 @@
      "Conclude by asking for his approval and expressing your appreciation for his consideration."
     ],
     "style": "formal",
-    "purpose": "ask for permission to keep a small pet",
-    "modelAnswer": "Dear Mr. Anderson,\nI am writing to ask for permission to keep a small pet.\nI live in apartment 4B.\nI would like to ask for permission to keep a small cat in my apartment.\nI will take full responsibility for it, and it will not cause any damage or noise.\nThank you for your kind consideration.\nYours sincerely,\nDoanh"
+    "recipient": "Mr. Anderson",
+    "topic": "keeping a pet",
+    "bulletAnswers": [
+     "I would like to tell you that I live in apartment 4B.",
+     "I would like to keep a small cat in my apartment.",
+     "I would like to tell you that I will take full responsibility for it.",
+     "Could you give me your permission? Thank you very much."
+    ],
+    "modelAnswer": "Dear Mr. Anderson,\nI hope you are well. I am writing to you about keeping a pet.\nI would like to tell you that I live in apartment 4B.\nI would like to keep a small cat in my apartment.\nI would like to tell you that I will take full responsibility for it.\nCould you give me your permission? Thank you very much.\nI hope to hear from you soon.\nYours sincerely,\nDoanh"
    }
   ]
  }

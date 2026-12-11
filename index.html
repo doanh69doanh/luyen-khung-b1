@@ -178,7 +178,8 @@ details summary{cursor:pointer;font-weight:700;font-size:18px;padding:6px 0}
     "example": "For example, I practise English on my phone every day.",
     "speakingExtra": "Last week, I saw a video about Duolingo on TikTok.",
     "speakingPrompt": "Describe something very interesting on social media. You should say: when it was; where you saw it; what you saw; and explain why you think it was interesting.",
-    "writingPrompt": "Write a paragraph about something you found very interesting on the Internet."
+    "writingPrompt": "Write a paragraph about something you found very interesting on the Internet.",
+    "reason2Override": "After a long day of studying, I feel tired, but Duolingo lessons are like small games, so they make me feel happy and comfortable."
    },
    {
     "id": 7,
@@ -187,7 +188,8 @@ details summary{cursor:pointer;font-weight:700;font-size:18px;padding:6px 0}
     "example": "For example, I can watch Hollywood films in English.",
     "speakingExtra": "My favourite subject is English. I started learning it at primary school.",
     "speakingPrompt": "Talk about your favourite subject. You should say: what subject it is; when you started studying it; why you like it; how important it is to your life.",
-    "writingPrompt": "Write a paragraph about your favourite subject."
+    "writingPrompt": "Write a paragraph about your favourite subject.",
+    "reason2Override": "After a long day of studying, I feel tired, but watching films and listening to songs in English makes me feel happy and comfortable."
    },
    {
     "id": 8,
@@ -232,58 +234,33 @@ details summary{cursor:pointer;font-weight:700;font-size:18px;padding:6px 0}
   "unseenTopicRule": "Lấy cụm sau chữ \"about\" làm [TOPIC], ví dụ \"your best friend\" → \"My best friend\"."
  },
  "email": {
-  "minWords": 35,
-  "styles": {
+  "method": "Email đơn giản: 1 khung cố định + 2 quy tắc",
+  "template": "[Hi / Dear] [NAME],\nI hope you are well. I am writing to you about [TOPIC].\n(mỗi gạch đầu dòng = 1 câu)\nI hope to hear from you soon.\n[Best wishes / Yours sincerely],\nDoanh",
+  "styleRule": {
    "friendly": {
-    "for": "bạn bè (George, Sarah, John, Emma)",
-    "opening": "Hi [NAME],\nHope you are well! I am writing to [PURPOSE].",
-    "closing": "Let me know!\nBest wishes,\nDoanh"
+    "who": "bạn bè (George, Sarah, John, Emma)",
+    "greeting": "Hi",
+    "closing": "Best wishes,"
    },
    "formal": {
-    "for": "Mr./Ms. + họ (hàng xóm, thầy cô, sếp, chủ nhà)",
-    "opening": "Dear Mr. [SURNAME],\nI am writing to [PURPOSE].",
-    "closing": "Thank you for your kind consideration.\nYours sincerely,\nDoanh"
-   },
-   "formal_hr": {
-    "for": "Dear HR Manager (không biết tên)",
-    "opening": "Dear HR Manager,\nI am writing to [PURPOSE].",
-    "closing": "Thank you for your kind consideration.\nYours faithfully,\nDoanh"
+    "who": "Mr./thầy cô/sếp/chủ nhà/HR",
+    "greeting": "Dear",
+    "closing": "Yours sincerely,"
    }
   },
   "bulletRules": [
    {
-    "startsWith": "Ask (where/how/what/which)",
-    "pattern": "Could you tell me + phần còn lại?"
+    "when": "gạch đầu dòng có chữ Ask / asking",
+    "write": "Could you + phần còn lại?",
+    "note": "Nếu hỏi người kia có muốn không thì dùng: Would you like to …?"
    },
    {
-    "startsWith": "Ask if he/she can",
-    "pattern": "I was wondering if you could + phần còn lại."
-   },
-   {
-    "startsWith": "Invite",
-    "pattern": "I would like to invite you to + sự kiện."
-   },
-   {
-    "startsWith": "Explain your plan",
-    "pattern": "I am planning to + kế hoạch."
-   },
-   {
-    "startsWith": "Mention / State / Explain (về bạn)",
-    "pattern": "I + điều đó (I am interested in… / I heard that…)."
-   },
-   {
-    "startsWith": "Thank / Express appreciation",
-    "pattern": "Thank you very much for + việc đó."
-   },
-   {
-    "startsWith": "Ask for permission / time off",
-    "pattern": "I would like to ask for permission to + việc đó."
-   },
-   {
-    "startsWith": "Recommend",
-    "pattern": "I think you should + việc đó."
+    "when": "tất cả gạch khác (Invite, Explain, Mention, State, Thank, Introduce, Recommend, Discuss…)",
+    "write": "I would like to + động từ của gạch đó",
+    "note": "Mention/State/Explain về mình → I would like to tell you that …"
    }
   ],
+  "minWords": 35,
   "prompts": [
    {
     "id": 1,
@@ -295,8 +272,14 @@ details summary{cursor:pointer;font-weight:700;font-size:18px;padding:6px 0}
      "Ask what time the store opens and closes."
     ],
     "style": "friendly",
-    "purpose": "ask you about buying clothes in the city",
-    "modelAnswer": "Hi George,\nHope you are well! I am writing to ask you about buying clothes in the city.\nCould you tell me where to buy cheap clothes?\nCould you tell me how to get there?\nCould you tell me what time the store opens and closes?\nLet me know!\nBest wishes,\nDoanh"
+    "recipient": "George",
+    "topic": "buying clothes",
+    "bulletAnswers": [
+     "Could you tell me where to buy cheap clothes?",
+     "Could you tell me how to get there?",
+     "Could you tell me what time the store opens and closes?"
+    ],
+    "modelAnswer": "Hi George,\nI hope you are well. I am writing to you about buying clothes.\nCould you tell me where to buy cheap clothes?\nCould you tell me how to get there?\nCould you tell me what time the store opens and closes?\nI hope to hear from you soon.\nBest wishes,\nDoanh"
    },
    {
     "id": 2,
@@ -308,8 +291,14 @@ details summary{cursor:pointer;font-weight:700;font-size:18px;padding:6px 0}
      "Ask if she can help with decorations or food."
     ],
     "style": "friendly",
-    "purpose": "tell you about a surprise birthday party",
-    "modelAnswer": "Hi Sarah,\nHope you are well! I am writing to tell you about a surprise birthday party.\nI am planning to organize a surprise birthday party for Mark next Saturday.\nI would like to invite you to the party.\nI was wondering if you could help with decorations or food.\nLet me know!\nBest wishes,\nDoanh"
+    "recipient": "Sarah",
+    "topic": "a birthday party",
+    "bulletAnswers": [
+     "I would like to tell you about my plan for a surprise birthday party for Mark.",
+     "I would like to invite you to the party.",
+     "Could you help me with decorations or food?"
+    ],
+    "modelAnswer": "Hi Sarah,\nI hope you are well. I am writing to you about a birthday party.\nI would like to tell you about my plan for a surprise birthday party for Mark.\nI would like to invite you to the party.\nCould you help me with decorations or food?\nI hope to hear from you soon.\nBest wishes,\nDoanh"
    },
    {
     "id": 3,
@@ -321,8 +310,14 @@ details summary{cursor:pointer;font-weight:700;font-size:18px;padding:6px 0}
      "Discuss possible dates and destination ideas."
     ],
     "style": "friendly",
-    "purpose": "invite you on a weekend city break",
-    "modelAnswer": "Hi Sarah,\nHope you are well! I am writing to invite you on a weekend city break.\nI am planning to go on a weekend city break with my friends.\nI would like to invite you to join us.\nCould you tell me which dates are good for you? Do you prefer Paris or London?\nLet me know!\nBest wishes,\nDoanh"
+    "recipient": "Sarah",
+    "topic": "a weekend city break",
+    "bulletAnswers": [
+     "I would like to tell you about my plan for a weekend city break.",
+     "I would like to invite you to join me and my friends.",
+     "I would like to discuss possible dates and places with you."
+    ],
+    "modelAnswer": "Hi Sarah,\nI hope you are well. I am writing to you about a weekend city break.\nI would like to tell you about my plan for a weekend city break.\nI would like to invite you to join me and my friends.\nI would like to discuss possible dates and places with you.\nI hope to hear from you soon.\nBest wishes,\nDoanh"
    },
    {
     "id": 4,
@@ -334,8 +329,14 @@ details summary{cursor:pointer;font-weight:700;font-size:18px;padding:6px 0}
      "Recommend that John read it and ask if he'd like to borrow your copy."
     ],
     "style": "friendly",
-    "purpose": "tell you about a great book",
-    "modelAnswer": "Hi John,\nHope you are well! I am writing to tell you about a great book.\nI would like to tell you about \"The Hobbit\" by J.R.R. Tolkien.\nI enjoyed it because the story is very exciting.\nI think you should read it. Would you like to borrow my copy?\nLet me know!\nBest wishes,\nDoanh"
+    "recipient": "John",
+    "topic": "a great book",
+    "bulletAnswers": [
+     "I would like to introduce the book \"The Hobbit\" by J.R.R. Tolkien.",
+     "I would like to tell you that I enjoyed it because the story is very exciting.",
+     "I would like to recommend it to you. Would you like to borrow my copy?"
+    ],
+    "modelAnswer": "Hi John,\nI hope you are well. I am writing to you about a great book.\nI would like to introduce the book \"The Hobbit\" by J.R.R. Tolkien.\nI would like to tell you that I enjoyed it because the story is very exciting.\nI would like to recommend it to you. Would you like to borrow my copy?\nI hope to hear from you soon.\nBest wishes,\nDoanh"
    },
    {
     "id": 5,
@@ -347,8 +348,14 @@ details summary{cursor:pointer;font-weight:700;font-size:18px;padding:6px 0}
      "Ask if he could share some tips or advice to help you with your garden."
     ],
     "style": "formal",
-    "purpose": "ask for your advice on gardening",
-    "modelAnswer": "Dear Mr. Smith,\nI am writing to ask for your advice on gardening.\nI am very interested in gardening.\nI have heard that you are an experienced gardener.\nI was wondering if you could share some tips to help me with my garden.\nThank you for your kind consideration.\nYours sincerely,\nDoanh"
+    "recipient": "Mr. Smith",
+    "topic": "gardening",
+    "bulletAnswers": [
+     "I would like to tell you that I am interested in gardening.",
+     "I would like to tell you that I have heard you are an experienced gardener.",
+     "Could you share some tips to help me with my garden?"
+    ],
+    "modelAnswer": "Dear Mr. Smith,\nI hope you are well. I am writing to you about gardening.\nI would like to tell you that I am interested in gardening.\nI would like to tell you that I have heard you are an experienced gardener.\nCould you share some tips to help me with my garden?\nI hope to hear from you soon.\nYours sincerely,\nDoanh"
    },
    {
     "id": 6,
@@ -359,9 +366,15 @@ details summary{cursor:pointer;font-weight:700;font-size:18px;padding:6px 0}
      "State that you heard about the job opening and would like more details.",
      "Ask for information regarding job responsibilities, qualifications, and the application process."
     ],
-    "style": "formal_hr",
-    "purpose": "ask about the job opening at your company",
-    "modelAnswer": "Dear HR Manager,\nI am writing to ask about the job opening at your company.\nMy name is Doanh, and I am very interested in your company.\nI heard about the job opening and I would like more details.\nCould you tell me about the job responsibilities, qualifications and the application process?\nThank you for your kind consideration.\nYours faithfully,\nDoanh"
+    "style": "formal",
+    "recipient": "HR Manager",
+    "topic": "the job opening",
+    "bulletAnswers": [
+     "I would like to introduce myself. My name is Doanh, and I am interested in your company.",
+     "I would like to tell you that I heard about the job opening and I would like more details.",
+     "Could you tell me about the job responsibilities, qualifications and the application process?"
+    ],
+    "modelAnswer": "Dear HR Manager,\nI hope you are well. I am writing to you about the job opening.\nI would like to introduce myself. My name is Doanh, and I am interested in your company.\nI would like to tell you that I heard about the job opening and I would like more details.\nCould you tell me about the job responsibilities, qualifications and the application process?\nI hope to hear from you soon.\nYours sincerely,\nDoanh"
    },
    {
     "id": 7,
@@ -374,8 +387,15 @@ details summary{cursor:pointer;font-weight:700;font-size:18px;padding:6px 0}
      "Conclude by thanking them again for their help."
     ],
     "style": "formal",
-    "purpose": "thank you for your English lessons",
-    "modelAnswer": "Dear Mr. Davis,\nI am writing to thank you for your English lessons.\nI am a student in your B1 English class.\nThank you very much for your teaching and support.\nNow my speaking is better and I know more words.\nThank you again for your help.\nYours sincerely,\nDoanh"
+    "recipient": "Mr. Davis",
+    "topic": "my English class",
+    "bulletAnswers": [
+     "I would like to tell you that I am a student in your B1 English class.",
+     "I would like to thank you for your teaching and support.",
+     "I would like to tell you that my speaking is better and I know more words now.",
+     "I would like to thank you again for your help."
+    ],
+    "modelAnswer": "Dear Mr. Davis,\nI hope you are well. I am writing to you about my English class.\nI would like to tell you that I am a student in your B1 English class.\nI would like to thank you for your teaching and support.\nI would like to tell you that my speaking is better and I know more words now.\nI would like to thank you again for your help.\nI hope to hear from you soon.\nYours sincerely,\nDoanh"
    },
    {
     "id": 8,
@@ -388,8 +408,15 @@ details summary{cursor:pointer;font-weight:700;font-size:18px;padding:6px 0}
      "Express your hope that she can attend and join you in supporting the cause."
     ],
     "style": "friendly",
-    "purpose": "invite you to a charity event",
-    "modelAnswer": "Hi Emma,\nHope you are well! I am writing to invite you to a charity event.\nI would like to invite you to a charity event.\nThe purpose is to raise money for homeless animals, and it is very important to me.\nIt is on Saturday at 9 a.m. in Central Park.\nI hope you can come and support it!\nBest wishes,\nDoanh"
+    "recipient": "Emma",
+    "topic": "a charity event",
+    "bulletAnswers": [
+     "I would like to tell you about a charity event.",
+     "I would like to tell you that it is to raise money for homeless animals.",
+     "I would like to tell you that it is on Saturday at 9 a.m. in Central Park.",
+     "I would like to invite you to come and support it."
+    ],
+    "modelAnswer": "Hi Emma,\nI hope you are well. I am writing to you about a charity event.\nI would like to tell you about a charity event.\nI would like to tell you that it is to raise money for homeless animals.\nI would like to tell you that it is on Saturday at 9 a.m. in Central Park.\nI would like to invite you to come and support it.\nI hope to hear from you soon.\nBest wishes,\nDoanh"
    },
    {
     "id": 9,
@@ -402,8 +429,15 @@ details summary{cursor:pointer;font-weight:700;font-size:18px;padding:6px 0}
      "Conclude by expressing your gratitude for considering your request."
     ],
     "style": "formal",
-    "purpose": "ask for a few days off",
-    "modelAnswer": "Dear Mr. Johnson,\nI am writing to ask for a few days off.\nI have an important family event: my sister's wedding.\nI would like to ask for permission to take leave from 12th to 14th October.\nI will finish all my reports before I leave.\nThank you for your kind consideration.\nYours sincerely,\nDoanh"
+    "recipient": "Mr. Johnson",
+    "topic": "a few days off",
+    "bulletAnswers": [
+     "I would like to tell you that I have an important family event.",
+     "I would like to ask for a few days off from 12th to 14th October for my sister's wedding.",
+     "I would like to tell you that I will finish all my reports before I leave.",
+     "I would like to thank you for considering my request."
+    ],
+    "modelAnswer": "Dear Mr. Johnson,\nI hope you are well. I am writing to you about a few days off.\nI would like to tell you that I have an important family event.\nI would like to ask for a few days off from 12th to 14th October for my sister's wedding.\nI would like to tell you that I will finish all my reports before I leave.\nI would like to thank you for considering my request.\nI hope to hear from you soon.\nYours sincerely,\nDoanh"
    },
    {
     "id": 10,
@@ -416,8 +450,15 @@ details summary{cursor:pointer;font-weight:700;font-size:18px;padding:6px 0}
      "Conclude by asking for his approval and expressing your appreciation for his consideration."
     ],
     "style": "formal",
-    "purpose": "ask for permission to keep a small pet",
-    "modelAnswer": "Dear Mr. Anderson,\nI am writing to ask for permission to keep a small pet.\nI live in apartment 4B.\nI would like to ask for permission to keep a small cat in my apartment.\nI will take full responsibility for it, and it will not cause any damage or noise.\nThank you for your kind consideration.\nYours sincerely,\nDoanh"
+    "recipient": "Mr. Anderson",
+    "topic": "keeping a pet",
+    "bulletAnswers": [
+     "I would like to tell you that I live in apartment 4B.",
+     "I would like to keep a small cat in my apartment.",
+     "I would like to tell you that I will take full responsibility for it.",
+     "Could you give me your permission? Thank you very much."
+    ],
+    "modelAnswer": "Dear Mr. Anderson,\nI hope you are well. I am writing to you about keeping a pet.\nI would like to tell you that I live in apartment 4B.\nI would like to keep a small cat in my apartment.\nI would like to tell you that I will take full responsibility for it.\nCould you give me your permission? Thank you very much.\nI hope to hear from you soon.\nYours sincerely,\nDoanh"
    }
   ]
  }
@@ -489,17 +530,40 @@ function paraItems(){
   const unseen = P.unseenTopicsForPractice.map((u,i) => ({ key:'u'+i, kind:'unseen', u, title:`Đề lạ – ${u}`, prompt:`Write a paragraph about ${u}.` }));
   return seen.concat(unseen);
 }
+// Lý do 2 riêng (reason2Override) cho Đề 06, 07: thay câu "After a long day…" của khung
+const R2_TEMPLATE = (P.template.match(/After a long day[^.]*\./) || [''])[0];
+function applyR2(text, t){
+  if (!t || !t.reason2Override || !R2_TEMPLATE) return text;
+  const orig = R2_TEMPLATE.split('[TOPIC_LOWER]').join(lowerFirst(t.topic));
+  return text.split(orig).join(t.reason2Override);
+}
+// Đoạn văn của một đề: bản riêng, hoặc khung đã ghép (override=false → giữ câu lý do 2 gốc)
+function topicText(t, override=true){
+  if (t.useCustom) return t.custom;
+  const s = fillTemplate(t.topic, t.example);
+  return override ? applyR2(s, t) : s;
+}
 function writingModel(item){
   if (item.kind === 'unseen') return fillTemplate(unseenTopic(item.u), null);
-  return item.t.useCustom ? item.t.custom : fillTemplate(item.t.topic, item.t.example);
+  return topicText(item.t);
+}
+// Các bài mẫu được chấp nhận khi chấm (Đề 06, 07: cả câu gốc lẫn câu override)
+function writingVariants(item){
+  return item.kind==='seen' && item.t.reason2Override ? [topicText(item.t), topicText(item.t,false)] : [writingModel(item)];
+}
+function speakingVariants(t){ return t.reason2Override ? [speakingModel(t), speakingModel(t,false)] : [speakingModel(t)]; }
+function bestDiff(variants, user){
+  let best=null, model=null;
+  variants.forEach(v => { const d = diffHighlight(v, user); if (!best || d.pct>best.pct){ best=d; model=v; } });
+  return { diff:best, model };
 }
 function topicPhrase(item){
   if (item.kind === 'unseen') return unseenTopic(item.u);
   return item.t.useCustom ? customSubject(item.t) : item.t.topic;
 }
-function speakingModel(t){
+function speakingModel(t, override=true){
   const tl = t.useCustom ? (CUSTOM_SPEAK_TOPIC[t.id] || lowerFirst(customSubject(t))) : lowerFirst(t.topic);
-  const body = t.useCustom ? t.custom : fillTemplate(t.topic, t.example);
+  const body = topicText(t, override);
   const i = body.indexOf('There are three main');
   return [P.speakingOpening.split('[TOPIC_LOWER]').join(tl), t.speakingExtra, i>=0 ? body.slice(i) : body, P.speakingClosing].join(' ');
 }
@@ -610,6 +674,52 @@ function runCleanup(){ cleanups.forEach(f => { try{ f(); }catch(e){} }); cleanup
 
 function examNextHtml(opts){ return opts.exam ? `<div class="row" style="margin-top:16px"><button class="btn pri" data-next>Phần tiếp theo →</button></div>` : ''; }
 
+/* ---------- Điền từ 3 mức dùng chung (email, bài nói) ---------- */
+function mountFill(box, { text, blanks, key, pre=false, hint='Gõ từ còn thiếu vào chỗ trống (không cần đúng chữ hoa/thường).' }){
+  let level=1, hidden=[];
+  function newBlanks(){
+    const n = blanks.length, k = level===1 ? Math.ceil(n*0.3) : level===2 ? Math.ceil(n*0.6) : n;
+    hidden = shuffle(blanks.map((_,i)=>i)).slice(0,k);
+  }
+  function draw(){
+    const pos = hidden.map(i => ({i, ...blanks[i]})).sort((a,b)=>a.s-b.s);
+    let out='', last=0;
+    pos.forEach(x => {
+      out += esc(text.slice(last, x.s));
+      out += `<input class="blank" data-fi="${x.i}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:${Math.min(x.ans.length+2, 34)}ch" aria-label="Chỗ trống">`;
+      last = x.e;
+    });
+    out += esc(text.slice(last));
+    const best = (prog('fill2',{})[key] || {})[level];
+    box.innerHTML = `<div class="row">${[1,2,3].map(l => `<button class="btn ${l===level?'sel pri':''}" data-fl="${l}">${l===1?'Mức 1 · ẩn 30%':l===2?'Mức 2 · ẩn 60%':'Mức 3 · ẩn hết'}</button>`).join('')}</div>
+      <div class="card"><p class="muted" style="margin-top:0">${esc(hint)}${best!=null?` Kỷ lục mức này: <b>${best}%</b>`:''}</p>
+      <div class="en ${pre?'pre':''}">${out}</div></div>
+      <div class="row"><button class="btn pri" data-fcheck>✅ Chấm</button><button class="btn" data-fnew>🔄 Làm mới</button></div>
+      <div data-fres></div>`;
+  }
+  box.onclick = e => {
+    const l = e.target.closest('[data-fl]');
+    if (l){ e.stopPropagation(); level=+l.dataset.fl; newBlanks(); draw(); return; }
+    if (e.target.closest('[data-fnew]')){ e.stopPropagation(); newBlanks(); draw(); return; }
+    if (e.target.closest('[data-fcheck]')){
+      e.stopPropagation();
+      const ins = $$('input.blank', box); let ok=0;
+      $$('.ans', box).forEach(a => a.remove());
+      ins.forEach(inp => {
+        const ans = blanks[+inp.dataset.fi].ans, good = loose(inp.value)===loose(ans);
+        inp.classList.toggle('ok', good); inp.classList.toggle('bad', !good);
+        if (good) ok++; else inp.insertAdjacentHTML('afterend', ` <span class="ans">(${esc(ans)})</span>`);
+      });
+      const pct = ins.length ? Math.round(ok/ins.length*100) : 0;
+      const f = prog('fill2',{}); f[key] = f[key] || {}; if (f[key][level]==null || pct>f[key][level]) f[key][level]=pct; save();
+      $('[data-fres]',box).innerHTML = `<div class="card"><div class="big-score">${ok}/${ins.length} đúng · ${pct}%</div>
+        <p style="margin:6px 0 0">${pct===100 ? (level<3 ? '🎉 Tuyệt! Thử lên mức tiếp theo.' : '🏆 Thuộc rồi!') : 'Xem đáp án màu xanh, rồi bấm “Làm mới” để luyện lại.'}</p></div>`;
+    }
+  };
+  box.oninput = e => e.stopPropagation();
+  newBlanks(); draw();
+}
+
 /* ==========================================================
    1. HỌC THUỘC KHUNG
    ========================================================== */
@@ -663,7 +773,7 @@ function viewFrame(el){
         ['[TOPIC]','[TOPIC_LOWER]','[EXAMPLE]'].forEach(ph => findAll(text, ph).forEach(i => ranges.push({s:i,e:i+ph.length,c:'ph'})));
       } else {
         const t = P.topics.find(x => String(x.id)===topicId);
-        text = fillTemplate(t.topic, t.example);
+        text = topicText(t);
         ranges = ideaRanges(text, t.example).concat(phraseRanges(text,P.keyPhrases,'kp'));
         [t.topic, lowerFirst(t.topic), t.example].forEach(ph => findAll(text, ph).forEach(i => ranges.push({s:i,e:i+ph.length,c:'ph'})));
       }
@@ -857,8 +967,7 @@ function hintHtml(item){
 function gradeParagraph(text, item){
   const phrases = phrasesFor(item.kind==='seen' ? item.t : null).map(p => ({p, ok:hasPhrase(text,p)}));
   const nOk = phrases.filter(x=>x.ok).length;
-  const model = writingModel(item);
-  const d = diffHighlight(model, text);
+  const { diff:d, model } = bestDiff(writingVariants(item), text);
   return { phrases, nOk, pctPhr: Math.round(nOk/phrases.length*100), topicOk: mentionsTopic(text,item), words: wordCount(text), model, diff:d };
 }
 function viewPara(el, opts={}){
@@ -916,216 +1025,181 @@ function viewPara(el, opts={}){
 /* ==========================================================
    4. NÓI (Part 2)
    ========================================================== */
+function speakChecks(text, t){
+  const extra = diffHighlight(t.speakingExtra, text).pct;
+  const checks = [
+    { ok: hasPhrase(text,"I'd like to talk about") || hasPhrase(text,'I would like to talk about'), msg:'Câu mở đầu “I\'d like to talk about …”' },
+    { ok: extra>=70, msg:`Câu thêm: “${t.speakingExtra}”` }
+  ];
+  COMMON_PHRASES.forEach(p => checks.push({ ok:hasPhrase(text,p), msg:`Có “${p}”` }));
+  checks.push({ ok: hasPhrase(text,"That's all") && hasPhrase(text,'Thank you'), msg:'Câu kết “That\'s all. Thank you.”' });
+  return checks;
+}
 function viewSpeak(el, opts={}){
-  let cur = opts.fixed || pick(P.topics);
-  let phase='idle', endAt=0, timer=null, last=null, ticked=new Set();
-  const PREP=180, SPEAK=120;
-  function stopTimer(){ clearInterval(timer); timer=null; }
-  addCleanup(stopTimer);
-
-  const fmt = s => `${Math.floor(s/60)}:${pad(s%60)}`;
+  let cur = opts.fixed || pick(P.topics), mode='write', last=null;
+  const dk = () => 'speak_'+cur.id;
   function draw(){
-    const model = speakingModel(cur);
+    const model = speakingModel(cur), txt = store.drafts[dk()] || '';
     el.innerHTML = `${opts.exam?'':`<div class="row"><select id="sSel" aria-label="Chọn đề">${P.topics.map(t=>`<option value="${t.id}" ${t.id===cur.id?'selected':''}>Đề ${pad(t.id)} – ${esc(t.keyword)}</option>`).join('')}</select><button class="btn" id="sRand">🎲 Bốc ngẫu nhiên</button></div>`}
       <div class="card prompt"><span class="tag">Đề ${pad(cur.id)} · Nói Part 2</span><p class="en">${esc(cur.speakingPrompt)}</p>
-        <button class="btn sm ghost" id="sHint">💡 Gợi ý</button><div id="sHintBox" class="hint" hidden>${cur.useCustom?`Đề ${pad(cur.id)} dùng <b>bản riêng</b>.`:`[TOPIC] = <b>${esc(cur.topic)}</b>`}<br>Ý thêm cho đề nói: <i>${esc(cur.speakingExtra)}</i></div></div>
-      <div class="card" id="sBox"></div>
-      <div id="sRes"></div>
-      <details class="card"><summary>📄 Bài mẫu khi nói</summary>${ttsHtml(model)}<p class="en" style="margin:0">${esc(model)}</p></details>
+        <button class="btn sm ghost" id="sHint">💡 Gợi ý</button><div id="sHintBox" class="hint" hidden>${cur.useCustom?`Đề ${pad(cur.id)} dùng <b>bản riêng</b>.`:`[TOPIC] = <b>${esc(cur.topic)}</b>`}<br>Câu thêm cho đề nói: <i>${esc(cur.speakingExtra)}</i>${cur.reason2Override?`<br>Lý do 2 riêng: <i>${esc(cur.reason2Override)}</i>`:''}</div></div>
+      ${opts.exam?'':`<div class="tabs"><button class="btn ${mode==='write'?'pri':''}" data-smode="write">✍️ Gõ bài nói</button><button class="btn ${mode==='fill'?'pri':''}" data-smode="fill">🧩 Điền từ bài mẫu</button></div>`}
+      ${mode==='write' ? `
+        <textarea id="sText" rows="11" lang="en" spellcheck="false" autocapitalize="sentences" placeholder="Gõ bài nói ở đây: I'd like to talk about …">${esc(txt)}</textarea>
+        <div class="wc" id="sWc">${wordCount(txt)} từ</div>
+        <div class="row"><button class="btn pri" id="sGrade">✅ Chấm</button><button class="btn ghost" id="sClear">🗑 Xóa bài</button></div>
+        <div id="sRes"></div>
+        <details class="card"><summary>📄 Bài mẫu khi nói</summary>${ttsHtml(model)}<p class="en" style="margin:0">${esc(model)}</p></details>`
+      : `<div class="card">${ttsHtml(model)}<small class="muted">Nghe bài mẫu rồi điền các danh từ / động từ còn thiếu.</small></div><div id="sFill"></div>`}
       ${examNextHtml(opts)}`;
-    drawBox(); populateVoices();
+    if (mode==='fill') mountFill($('#sFill',el), { text:model, blanks:contentBlanks(model), key:'speak'+cur.id });
+    populateVoices();
   }
-  function drawBox(){
-    const box = $('#sBox',el); if (!box) return;
-    const remain = phase==='prep'||phase==='speak' ? Math.max(0, Math.ceil((endAt-Date.now())/1000)) : (phase==='idle'?PREP:0);
-    let btns='', label='';
-    if (phase==='idle'){ label='Sẵn sàng'; btns=`<button class="btn pri" id="sStart">▶ Bắt đầu chuẩn bị (3 phút)</button><button class="btn" id="sSkip">🎤 Nói luôn</button>`; }
-    if (phase==='prep'){ label='⏳ Thời gian chuẩn bị'; btns=`<button class="btn pri" id="sSkip">⏭ Bỏ qua, nói luôn</button>`; }
-    if (phase==='speak'){ label='🎤 Nói to bài của bạn…'; btns=`<button class="btn pri" id="sStop">⏹ Xong</button>`; }
-    if (phase==='done'){ label='Hết giờ!'; btns=`<button class="btn pri" id="sAgain">🔁 Nói lại</button>`; }
-    box.innerHTML = `<div class="phase">${label}</div><div class="timer" id="sTime">${fmt(remain)}</div>
-      <div class="row" style="justify-content:center;margin:0">${btns}</div>`;
-  }
-  function tick(){
-    const remain = Math.max(0, Math.ceil((endAt-Date.now())/1000));
-    const t = $('#sTime',el); if (t) t.textContent = fmt(remain);
-    if (remain<=0){ if (phase==='prep') startSpeak(); else if (phase==='speak') stopSpeak(); }
-  }
-  function startPrep(){ phase='prep'; endAt=Date.now()+PREP*1000; stopTimer(); timer=setInterval(tick,250); drawBox(); }
-  function startSpeak(){ phase='speak'; endAt=Date.now()+SPEAK*1000; $('#sRes',el).innerHTML=''; stopTimer(); timer=setInterval(tick,250); drawBox(); }
-  function stopSpeak(){
-    phase='done'; stopTimer(); ticked=new Set();
-    const sp = prog('speak',{n:0,best:0}); sp.n++; save();
-    drawBox(); showResult();
-  }
-  // Tự đánh giá: tích các cụm khung mình đã nói được
   function showResult(){
-    const n = ticked.size, pct = Math.round(n/phrasesFor(cur).length*100);
-    last = `Nói: tự đánh giá ${n}/${phrasesFor(cur).length} cụm khung (${pct}%)`;
-    $('#sRes',el).innerHTML = `<div class="card"><h3>Tự đánh giá</h3>
-      <p class="muted" style="margin-top:0">Tích vào những cụm bạn đã nói được:</p>
-      ${phrasesFor(cur).map((p,i)=>`<label class="chk"><input type="checkbox" data-kp="${i}" ${ticked.has(i)?'checked':''}> <span class="en" style="font-size:18px">${esc(p)}</span></label>`).join('')}
-      <div class="big-score" id="sScore" style="margin-top:10px">${n}/${phrasesFor(cur).length} cụm · ${pct}%</div></div>`;
+    const text = $('#sText',el).value;
+    if (!text.trim()) return toast('Hãy gõ bài nói trước khi chấm');
+    const checks = speakChecks(text, cur), nOk = checks.filter(c=>c.ok).length;
+    const { diff:d, model } = bestDiff(speakingVariants(cur), text);
+    const sp = prog('speak',{n:0,best:0}); sp.n++; if (d.pct>sp.best) sp.best=d.pct; save();
+    last = `Nói: đạt ${nOk}/${checks.length} tiêu chí, giống mẫu ${d.pct}%`;
+    $('#sRes',el).innerHTML = `<div class="card"><h3>Kết quả</h3><div class="big-score">${nOk}/${checks.length} tiêu chí · giống mẫu ${d.pct}%</div>
+        <ul class="checks">${checks.map(c=>`<li>${c.ok?'<span class="okt">✔</span>':'<span class="badt">✘</span>'} ${esc(c.msg)}</li>`).join('')}</ul>
+        <small class="muted">Chữ tô xanh là phần trùng với bài mẫu.</small></div>
+      <div class="cmp"><div class="card"><h4>Bài của bạn</h4><div class="en">${d.userHtml}</div></div>
+        <div class="card"><h4>Bài mẫu</h4>${ttsHtml(model)}<div class="en">${d.modelHtml}</div></div></div>`;
+    populateVoices();
+    $('#sRes',el).scrollIntoView({behavior:'smooth', block:'start'});
   }
   el.onclick = e => {
+    const sm = e.target.closest('[data-smode]'); if (sm){ mode=sm.dataset.smode; draw(); return; }
     const id = e.target.id;
-    if (id==='sRand'){ stopTimer(); phase='idle'; cur = pick(P.topics.filter(t=>t.id!==cur.id)); draw(); }
+    if (id==='sRand'){ cur = pick(P.topics.filter(t=>t.id!==cur.id)); draw(); }
     else if (id==='sHint'){ const b=$('#sHintBox',el); b.hidden=!b.hidden; }
-    else if (id==='sStart') startPrep();
-    else if (id==='sSkip') startSpeak();
-    else if (id==='sStop') stopSpeak();
-    else if (id==='sAgain'){ phase='idle'; $('#sRes',el).innerHTML=''; drawBox(); }
-    else if (e.target.closest('[data-next]')){ stopTimer(); opts.onNext(last || 'Nói: chưa làm'); }
+    else if (id==='sGrade') showResult();
+    else if (id==='sClear'){ if (confirm('Xóa bài đang viết?')){ delete store.drafts[dk()]; save(); draw(); } }
+    else if (e.target.closest('[data-next]')) opts.onNext(last || 'Nói: chưa chấm');
   };
-  el.onchange = e => {
-    if (e.target.id==='sSel'){ stopTimer(); phase='idle'; cur = P.topics.find(t=>String(t.id)===e.target.value); draw(); }
-    if (e.target.dataset.kp!=null){
-      const i=+e.target.dataset.kp; if (e.target.checked) ticked.add(i); else ticked.delete(i);
-      const n=ticked.size, pct=Math.round(n/phrasesFor(cur).length*100);
-      $('#sScore',el).textContent = `${n}/${phrasesFor(cur).length} cụm · ${pct}%`;
-      last = `Nói: tự đánh giá ${n}/${phrasesFor(cur).length} cụm khung (${pct}%)`;
-      const sp = prog('speak',{n:0,best:0}); if (pct>sp.best){ sp.best=pct; save(); }
-    }
-  };
+  el.onchange = e => { if (e.target.id==='sSel'){ cur = P.topics.find(t=>String(t.id)===e.target.value); draw(); } };
+  el.oninput = e => { if (e.target.id==='sText'){ store.drafts[dk()] = e.target.value; save(); $('#sWc',el).textContent = `${wordCount(e.target.value)} từ`; } };
   draw();
 }
 
 /* ==========================================================
    5. VIẾT EMAIL (Part 2)
    ========================================================== */
-function recipientOf(p){
-  if (p.style==='formal_hr') return {};
-  const m1 = p.instruction.match(/\b(Mr|Ms|Mrs)\.\s+([A-Z][a-z]+)/); if (m1) return {title:m1[1], surname:m1[2]};
-  const m2 = p.instruction.match(/friend,\s+([A-Z][a-z]+)/); if (m2) return {name:m2[1]};
-  const first = p.modelAnswer.split('\n')[0];
-  const m3 = first.match(/^Dear (Mr|Ms|Mrs)\.\s+([A-Za-z]+)/); if (m3) return {title:m3[1], surname:m3[2], fromModel:true};
-  const m4 = first.match(/^Hi\s+([A-Za-z]+)/); if (m4) return {name:m4[1], fromModel:true};
-  return {};
+const EMAIL_OPEN = 'I hope you are well. I am writing to you about';
+const EMAIL_CLOSE = 'I hope to hear from you soon.';
+const EMAIL_PHRASES = ['Hi','Dear','I hope you are well','I am writing to you about','I hope to hear from you soon','Best wishes','Yours sincerely','Could you','I would like to'];
+const isAskBullet = b => /\bAsk\b|\basking\b/.test(b);
+function emailGreeting(p){ return `${E.styleRule[p.style].greeting} ${p.recipient},`; }
+function emailClosing(p){ return `${EMAIL_CLOSE}\n${E.styleRule[p.style].closing}\nDoanh`; }
+function bulletStartOk(s, ask){
+  const t = loose(s).trim();
+  return ask ? (t.startsWith('could you') || t.startsWith('would you like')) : t.startsWith('i would like to');
 }
-function emailParts(p){
-  const r = recipientOf(p), s = E.styles[p.style];
-  let opening = s.opening.split('[PURPOSE]').join(p.purpose);
-  if (r.name) opening = opening.split('[NAME]').join(r.name);
-  if (r.surname) opening = opening.split('[SURNAME]').join(r.surname);
-  if (r.title && r.title!=='Mr') opening = opening.replace('Mr.', r.title+'.');
-  return { r, s, opening, closing: s.closing };
+// So [TOPIC] gần đúng: bỏ mạo từ/đại từ, so gốc từ
+function topicMatch(user, topic){
+  const stem = w => w.replace(/(ing|es|s)$/,'');
+  const words = s => loose(s).trim().split(' ').filter(w => w && !['a','an','the','my','your','our'].includes(w)).map(stem);
+  const T = words(topic), U = words(user);
+  if (!U.length) return 0;
+  return T.filter(w => U.includes(w)).length / T.length;
 }
-function bulletRuleIdx(b){
-  const t = b.toLowerCase(), out = [];
-  const add = i => { if (!out.includes(i)) out.push(i); };
-  if (/^explain your plan/.test(t)) add(3);
-  if (/^invite|\binvit/.test(t)) add(2);
-  if (/^recommend/.test(t)) add(7);
-  if (/time off|permission|desire to have/.test(t)) add(6);
-  if (/ask if (he|she) (can|could)|\bif (he|she) could\b/.test(t)) add(1);
-  else if (/\bask\b|^discuss/.test(t) && !/asking for his approval/.test(t)) add(0);
-  if (/thank|appreciation|gratitude/.test(t)) add(5);
-  if (!out.length || /^(mention|introduce|begin|start|share|provide|assure)/.test(t)) add(4);
-  return out;
+function emailFull(p, d){
+  return [emailGreeting(p), `${EMAIL_OPEN} ${(d.topic||'').trim()}.`].concat(p.bullets.map((_,i)=>(d['b'+i]||'').trim()), [emailClosing(p)]).join('\n');
 }
-function gradeEmail(p, f){
-  const {r} = emailParts(p);
-  const greet = (f.greet||'').trim(), close = (f.close||'').trim();
-  const bullets = p.bullets.map((_,i)=>(f['b'+i]||'').trim());
-  const full = [greet].concat(bullets, [close]).join('\n');
+function gradeEmail(p, d, styleAns){
+  const right = p.style;
   const checks = [];
-  let gOk, gMsg;
-  if (p.style==='friendly'){ gOk = r.name ? new RegExp('^hi\\s+'+r.name+'\\b','i').test(greet) : /^hi\s+\w+/i.test(greet); gMsg = `Lời chào thân mật: “Hi ${r.name||'…'},”`; }
-  else if (p.style==='formal'){ gOk = new RegExp('^dear\\s+(mr|ms|mrs)\\.?\\s+'+(r.surname||'\\w+')+'\\b','i').test(greet); gMsg = `Lời chào trang trọng: “Dear ${r.title||'Mr'}. ${r.surname||'…'},”`; }
-  else { gOk = /^dear\s+hr\s+manager/i.test(greet); gMsg = 'Không biết tên → “Dear HR Manager,”'; }
-  checks.push({ok:gOk, msg:gMsg});
-  checks.push({ok: hasPhrase(greet,'I am writing to'), msg:'Câu mở đầu có “I am writing to …”'});
-  if (p.style==='friendly') checks.push({ok: hasPhrase(close,'Let me know'), msg:'Câu kết thân mật: “Let me know!”'});
-  else checks.push({ok: hasPhrase(close,'Thank you for your kind consideration'), msg:'Câu kết trang trọng: “Thank you for your kind consideration.”'});
-  const sign = p.style==='friendly' ? 'Best wishes' : p.style==='formal' ? 'Yours sincerely' : 'Yours faithfully';
-  const lines = close.split('\n').map(x=>x.trim()).filter(Boolean);
-  const si = lines.findIndex(l => hasPhrase(l, sign));
-  let signMsg = `Ký tên đúng kiểu: “${sign},” rồi xuống dòng ghi tên`;
-  if (si<0){
-    if (p.style==='formal_hr' && hasPhrase(close,'Yours sincerely')) signMsg += ' (không biết tên người nhận thì dùng Yours faithfully)';
-    if (p.style==='formal' && hasPhrase(close,'Yours faithfully')) signMsg += ' (biết tên người nhận thì dùng Yours sincerely)';
-    if (p.style!=='friendly' && hasPhrase(close,'Best wishes')) signMsg += ' (Best wishes chỉ dùng cho bạn bè)';
-  }
-  checks.push({ok: si>=0 && si<lines.length-1, msg:signMsg});
-  const filled = bullets.filter(Boolean).length;
-  checks.push({ok: filled===bullets.length, msg:`Viết đủ ${bullets.length} ý theo gạch đầu dòng (đã viết ${filled})`});
-  const words = wordCount(full);
-  checks.push({ok: words>=E.minWords, msg:`Tổng số từ: ${words} (cần ≥ ${E.minWords})`});
-  return { checks, full, words, nOk: checks.filter(c=>c.ok).length };
+  checks.push({ ok: styleAns===right, msg: styleAns ? `Kiểu thư: ${right==='friendly'?'bạn bè → Hi / Best wishes':'người khác → Dear / Yours sincerely'}` : 'Chưa chọn kiểu thư ở Bước 1' });
+  const tm = topicMatch(d.topic||'', p.topic);
+  checks.push({ ok: tm>=0.5, msg: `[TOPIC]: “${(d.topic||'').trim() || '…'}” → mẫu: “${p.topic}”${tm>=0.5 && tm<1 ? ' (gần đúng)' : ''}` });
+  const bullets = p.bullets.map((b,i) => {
+    const s = (d['b'+i]||'').trim(), ask = isAskBullet(b);
+    return { b, s, ask, ok: !!s && bulletStartOk(s, ask), model: p.bulletAnswers[i] };
+  });
+  const words = wordCount(emailFull(p, d));
+  return { checks, bullets, words, nOk: checks.filter(c=>c.ok).length + bullets.filter(x=>x.ok).length + (words>=E.minWords?1:0), total: checks.length + bullets.length + 1 };
+}
+function viewEmailLearn(el){
+  const r = E.bulletRules;
+  const text = E.template + `\n\nQuy tắc 1 – ${r[0].when}:\n${r[0].write}\nQuy tắc 2 – ${r[1].when}:\n${r[1].write}`;
+  const blanks = EMAIL_PHRASES.map(p => ({ s:text.indexOf(p), ans:p })).filter(x=>x.s>=0).map(x=>({...x, e:x.s+x.ans.length}));
+  el.innerHTML = `<div class="card"><h3>Khung email</h3><div class="en pre">${renderRanges(E.template, phraseRanges(E.template, EMAIL_PHRASES.slice(2,7), 'kp'))}</div></div>
+    <div class="card"><h3>Gửi cho ai?</h3><ul class="checks">
+      <li>😊 <b>Bạn bè</b> (${esc(E.styleRule.friendly.who)}) → <span class="en"><b>${esc(E.styleRule.friendly.greeting)}</b> … / <b>${esc(E.styleRule.friendly.closing)}</b></span></li>
+      <li>🎩 <b>Người khác</b> (${esc(E.styleRule.formal.who)}) → <span class="en"><b>${esc(E.styleRule.formal.greeting)}</b> … / <b>${esc(E.styleRule.formal.closing)}</b></span></li></ul></div>
+    <div class="card"><h3>2 quy tắc cho gạch đầu dòng</h3><ul class="checks">${r.map((x,i)=>`<li><b>${i+1}. ${esc(x.when)}</b><br>→ <span class="en"><b>${esc(x.write)}</b></span><br><small class="muted">${esc(x.note)}</small></li>`).join('')}</ul></div>
+    <h3>✍️ Điền từ</h3><div id="elFill"></div>`;
+  mountFill($('#elFill',el), { text, blanks, key:'email', pre:true, hint:'Gõ cụm từ còn thiếu của khung email (không cần đúng chữ hoa/thường).' });
 }
 function viewEmail(el, opts={}){
-  let cur = opts.fixed || pick(E.prompts), answered=null, hideStep2=false, last=null;
-  const dk = () => 'email_'+cur.id;
-  function draft(){ return store.drafts[dk()] || (store.drafts[dk()] = {}); }
+  let cur = opts.fixed || pick(E.prompts), styleAns=null, mode='practice', last=null;
+  const dk = () => 'email2_'+cur.id;
+  const draft = () => store.drafts[dk()] || (store.drafts[dk()] = {});
   function draw(){
-    const p = cur, {r, s, opening, closing} = emailParts(p), d = draft();
-    const isFriendly = p.style==='friendly';
-    el.innerHTML = `${opts.exam?'':`<div class="row"><select id="eSel" aria-label="Chọn đề email">${E.prompts.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>Email ${pad(x.id)} – ${esc(x.situation.replace(/^You want to /,'').slice(0,48))}…</option>`).join('')}</select><button class="btn" id="eRand">🎲 Bốc ngẫu nhiên</button></div>`}
+    if (mode==='learn'){
+      el.innerHTML = `<div class="tabs"><button class="btn" data-emode="practice">✉️ Luyện đề</button><button class="btn pri" data-emode="learn">📖 Học thuộc khung email</button></div><div id="eLearn"></div>`;
+      viewEmailLearn($('#eLearn',el)); return;
+    }
+    const p = cur, d = draft();
+    el.innerHTML = `${opts.exam?'':`<div class="tabs"><button class="btn pri" data-emode="practice">✉️ Luyện đề</button><button class="btn" data-emode="learn">📖 Học thuộc khung email</button></div>
+      <div class="row"><select id="eSel" aria-label="Chọn đề email">${E.prompts.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>Email ${pad(x.id)} – ${esc(x.topic)}</option>`).join('')}</select><button class="btn" id="eRand">🎲 Bốc ngẫu nhiên</button></div>`}
       <div class="card prompt"><span class="tag">Email ${pad(p.id)} · Viết Part 2</span>
         <p class="en">${esc(p.situation)}</p><p class="en"><b>${esc(p.instruction)}:</b></p>
         <ul class="en" style="margin:0;padding-left:22px">${p.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>
-      <div class="card"><h3>Bước 1. Thư thân mật hay trang trọng?</h3>
-        <p class="muted" style="margin-top:0">Nhìn người nhận trong câu “Write an email to …”.</p>
-        <div class="row" style="margin:0"><button class="btn" data-sty="friendly">😊 Thân mật</button><button class="btn" data-sty="formal">🎩 Trang trọng</button></div>
+      <div class="card"><h3>Bước 1. Gửi bạn bè hay người khác?</h3>
+        <div class="opts"><button class="btn" data-sty="friendly">😊 Bạn bè → Hi … / Best wishes</button><button class="btn" data-sty="formal">🎩 Người khác → Dear … / Yours sincerely</button></div>
         <div id="eS1"></div></div>
-      <div id="eRest" ${answered?'':'hidden'}>
-        <div class="card"><h3>Bước 2. Câu mở đầu & câu kết (${isFriendly?'thân mật':'trang trọng'})</h3>
-          <div id="eS2" ${hideStep2?'hidden':''}>
-            <div class="en pre card" style="background:var(--i1);margin-bottom:8px">${esc(opening)}</div>
-            <p class="muted" style="margin:4px 0">… mỗi gạch đầu dòng viết 1 câu …</p>
-            <div class="en pre card" style="background:var(--i2);margin-bottom:8px">${esc(closing)}</div>
-            ${r.fromModel ? `<p class="hint">Đề không cho tên người nhận – bài mẫu dùng tên “${esc(r.title?r.title+'. '+r.surname:r.name)}”. Khi thi, dùng tên thật của thầy/cô.</p>` : ''}
-          </div>
-          <button class="btn sm" id="eHide">${hideStep2?'👀 Hiện lại':'🙈 Che lại để tự viết'}</button></div>
-        <div class="card"><h3>Bước 3. Viết thư</h3>
-          <label class="lb" for="f_greet">Lời chào + câu mở đầu</label>
-          <textarea id="f_greet" data-f="greet" rows="3" lang="en" spellcheck="false" placeholder="${isFriendly?'Hi …,':'Dear …,'}">${esc(d.greet||'')}</textarea>
+      <div id="eRest" ${styleAns?'':'hidden'}>
+        <div class="card"><h3>Bước 2. Mở đầu – gõ [TOPIC]</h3>
+          <p class="en" style="margin:0"><b id="eGreet">${esc(emailGreeting(p))}</b><br>${esc(EMAIL_OPEN)}
+            <input class="blank" id="eTopic" data-f="topic" value="${esc(d.topic||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:16ch" aria-label="Chủ đề [TOPIC]">.</p></div>
+        <div class="card"><h3>Bước 3. Mỗi gạch đầu dòng = 1 câu</h3>
           ${p.bullets.map((b,i)=>`<div class="bullet"><div class="en">• ${esc(b)}</div>
-            <textarea data-f="b${i}" rows="2" lang="en" spellcheck="false" placeholder="Viết 1 câu cho ý này">${esc(d['b'+i]||'')}</textarea>
-            <button class="btn sm ghost" data-hint="${i}">💡 Gợi ý</button>
-            <div class="hint" id="eh${i}" hidden>${bulletRuleIdx(b).map(k=>`<b>${esc(E.bulletRules[k].startsWith)}</b> → ${esc(E.bulletRules[k].pattern)}`).join('<br>')}</div></div>`).join('')}
-          <label class="lb" for="f_close">Câu kết + ký tên</label>
-          <textarea id="f_close" data-f="close" rows="3" lang="en" spellcheck="false" placeholder="${isFriendly?'Let me know!':'Thank you for your kind consideration.'}">${esc(d.close||'')}</textarea>
-          <div class="wc" id="eWc"></div>
-          <div class="row"><button class="btn pri" id="eGrade">✅ Chấm</button><button class="btn ghost" id="eClear">🗑 Xóa bài</button></div>
-        </div>
+            <div class="tag" style="margin:4px 0">${isAskBullet(b)?'Gợi ý: Could you …?':'Gợi ý: I would like to …'}</div>
+            <textarea data-f="b${i}" rows="2" lang="en" spellcheck="false" placeholder="${isAskBullet(b)?'Could you …?':'I would like to …'}">${esc(d['b'+i]||'')}</textarea></div>`).join('')}</div>
+        <div class="card"><h3>Bước 4. Kết thư</h3><div class="en pre" id="eClose">${esc(emailClosing(p))}</div><div class="wc" id="eWc"></div></div>
       </div>
+      <div class="row"><button class="btn pri" id="eGrade" ${styleAns?'':'hidden'}>✅ Chấm</button><button class="btn" id="eModel">👀 Xem bài mẫu</button><button class="btn ghost" id="eClear">🗑 Xóa bài</button></div>
+      <div id="eModelBox" hidden><div class="card"><h4>Bài mẫu</h4>${ttsHtml(p.modelAnswer.replace(/\n/g,' '))}<div class="en pre">${esc(p.modelAnswer)}</div></div></div>
       <div id="eRes"></div>${examNextHtml(opts)}`;
-    if (answered) showStep1();
-    updWc();
+    if (styleAns) showStep1();
+    updWc(); populateVoices();
   }
   function updWc(){
-    const d = draft(); const w = wordCount([d.greet||''].concat(cur.bullets.map((_,i)=>d['b'+i]||''),[d.close||'']).join(' '));
-    const n = $('#eWc',el); if (n){ n.className = 'wc '+(w<E.minWords?'bad':'ok'); n.textContent = `${w} từ` + (w<E.minWords?` (cần ít nhất ${E.minWords})`:' ✔'); }
+    const n = $('#eWc',el); if (!n) return;
+    const w = wordCount(emailFull(cur, draft()));
+    n.className = 'wc '+(w<E.minWords?'bad':'ok'); n.textContent = `Tổng: ${w} từ` + (w<E.minWords?` (cần ít nhất ${E.minWords})`:' ✔');
   }
   function showStep1(){
-    const right = cur.style==='friendly' ? 'friendly' : 'formal', good = answered===right;
-    $$('[data-sty]',el).forEach(b => { b.classList.toggle('okb', b.dataset.sty===right); b.classList.toggle('badb', b.dataset.sty===answered && !good); });
-    $('#eS1',el).innerHTML = `<p style="margin:10px 0 0"><span class="${good?'okt':'badt'}">${good?'✔ Đúng!':'✘ Chưa đúng.'}</span> Đây là thư <b>${right==='friendly'?'thân mật':'trang trọng'}</b> – dùng cho ${esc(E.styles[cur.style].for)}.</p>`;
+    const good = styleAns===cur.style;
+    $$('[data-sty]',el).forEach(b => { b.classList.toggle('okb', b.dataset.sty===cur.style); b.classList.toggle('badb', b.dataset.sty===styleAns && !good); });
+    $('#eS1',el).innerHTML = `<p style="margin:10px 0 0"><span class="${good?'okt':'badt'}">${good?'✔ Đúng!':'✘ Chưa đúng.'}</span> Người nhận: <b>${esc(cur.recipient)}</b> → ${cur.style==='friendly'?'bạn bè':'người khác'} (${esc(E.styleRule[cur.style].who)}).</p>`;
   }
   el.onclick = e => {
+    const em = e.target.closest('[data-emode]'); if (em){ mode=em.dataset.emode; draw(); return; }
     const b = e.target.closest('[data-sty]');
-    if (b){ answered = b.dataset.sty; showStep1(); $('#eRest',el).hidden=false; return; }
-    const h = e.target.closest('[data-hint]'); if (h){ const x=$('#eh'+h.dataset.hint,el); x.hidden=!x.hidden; return; }
+    if (b){ styleAns = b.dataset.sty; showStep1(); $('#eRest',el).hidden=false; $('#eGrade',el).hidden=false; return; }
     const id = e.target.id;
-    if (id==='eRand'){ cur = pick(E.prompts.filter(x=>x.id!==cur.id)); answered=null; hideStep2=false; draw(); }
-    else if (id==='eHide'){ hideStep2=!hideStep2; $('#eS2',el).hidden=hideStep2; e.target.textContent = hideStep2?'👀 Hiện lại':'🙈 Che lại để tự viết'; }
-    else if (id==='eClear'){ if (confirm('Xóa bài đang viết?')){ store.drafts[dk()]={}; save(); $('#eRes',el).innerHTML=''; draw(); } }
+    if (id==='eRand'){ cur = pick(E.prompts.filter(x=>x.id!==cur.id)); styleAns=null; draw(); }
+    else if (id==='eModel'){ const m=$('#eModelBox',el); m.hidden=!m.hidden; e.target.textContent = m.hidden?'👀 Xem bài mẫu':'🙈 Ẩn bài mẫu'; }
+    else if (id==='eClear'){ if (confirm('Xóa bài đang viết?')){ store.drafts[dk()]={}; save(); draw(); } }
     else if (id==='eGrade'){
-      const g = gradeEmail(cur, draft());
-      const em = prog('email',{n:0,done:[]}); em.n++; if(!em.done.includes(cur.id)) em.done.push(cur.id); save();
-      last = `Email: đạt ${g.nOk}/${g.checks.length} tiêu chí, ${g.words} từ`;
-      const d = diffHighlight(cur.modelAnswer, g.full);
-      $('#eRes',el).innerHTML = `<div class="card"><h3>Kết quả</h3><div class="big-score">${g.nOk}/${g.checks.length} tiêu chí</div>
-        <ul class="checks">${g.checks.map(c=>`<li>${c.ok?'<span class="okt">✔</span>':'<span class="badt">✘</span>'} ${esc(c.msg)}</li>`).join('')}</ul></div>
-        <div class="cmp"><div class="card"><h4>Thư của bạn</h4><div class="en">${d.userHtml}</div></div>
-        <div class="card"><h4>Bài mẫu</h4>${ttsHtml(cur.modelAnswer.replace(/\n/g,' '))}<div class="en">${d.modelHtml}</div></div></div>`;
-      populateVoices();
+      const g = gradeEmail(cur, draft(), styleAns);
+      const ep = prog('email',{n:0,done:[]}); ep.n++; if(!ep.done.includes(cur.id)) ep.done.push(cur.id); save();
+      last = `Email: đạt ${g.nOk}/${g.total} tiêu chí, ${g.words} từ`;
+      $('#eRes',el).innerHTML = `<div class="card"><h3>Kết quả</h3><div class="big-score">${g.nOk}/${g.total} tiêu chí</div>
+        <ul class="checks">${g.checks.map(c=>`<li>${c.ok?'<span class="okt">✔</span>':'<span class="badt">✘</span>'} ${esc(c.msg)}</li>`).join('')}
+          <li>${g.words>=E.minWords?'<span class="okt">✔</span>':'<span class="badt">✘</span>'} Tổng số từ: ${g.words} (cần ≥ ${E.minWords})</li></ul></div>
+        <div class="card"><h3>So từng câu</h3>${g.bullets.map((x,i)=>`<div class="bullet"><div class="muted" style="font-size:16px">• ${esc(x.b)}</div>
+          <div>${x.ok?'<span class="okt">✔</span>':'<span class="badt">✘</span>'} <b>Bạn:</b> <span class="en">${esc(x.s||'(chưa viết)')}</span>${x.ok?'':` <small class="badt">– phải bắt đầu bằng “${x.ask?'Could you':'I would like to'}”</small>`}</div>
+          <div>📘 <b>Mẫu:</b> <span class="en">${esc(x.model)}</span></div></div>`).join('')}</div>`;
       $('#eRes',el).scrollIntoView({behavior:'smooth', block:'start'});
     }
     else if (e.target.closest('[data-next]')) opts.onNext(last || 'Email: chưa chấm');
   };
-  el.onchange = e => { if (e.target.id==='eSel'){ cur = E.prompts.find(x=>String(x.id)===e.target.value); answered=null; hideStep2=false; draw(); } };
+  el.onchange = e => { if (e.target.id==='eSel'){ cur = E.prompts.find(x=>String(x.id)===e.target.value); styleAns=null; draw(); } };
   el.oninput = e => { const f = e.target.dataset.f; if (f){ draft()[f] = e.target.value; save(); updWc(); } };
   draw();
 }
@@ -1156,7 +1230,7 @@ function viewExam(el){
     fn(body, { exam:true, fixed, onNext: res => { results[k]=res; go(i+1); window.scrollTo(0,0); } });
   }
   el.innerHTML = `<div class="card"><h3>Bài thi thử gồm 3 phần</h3>
-    <ol style="margin:0;padding-left:22px"><li>Viết email: <b>Email ${pad(picks.email.id)}</b></li><li>Viết đoạn văn: <b>Đề ${pad(picks.para.t.id)}</b></li><li>Nói: <b>Đề ${pad(picks.speak.id)}</b> (3 phút chuẩn bị + 2 phút nói)</li></ol>
+    <ol style="margin:0;padding-left:22px"><li>Viết email: <b>Email ${pad(picks.email.id)}</b></li><li>Viết đoạn văn: <b>Đề ${pad(picks.para.t.id)}</b></li><li>Nói (gõ bài nói): <b>Đề ${pad(picks.speak.id)}</b></li></ol>
     <p class="muted">Làm lần lượt, chấm xong bấm “Phần tiếp theo”.</p>
     <button class="btn pri" id="xStart">▶ Bắt đầu</button></div>`;
   $('#xStart',el).onclick = () => go(0);
@@ -1179,8 +1253,8 @@ function viewHome(el){
       <a class="tile" href="#frame"><div class="ic">📖</div><b>1. Học thuộc khung</b><span>Khung chung + bản riêng Đề 01, 02, 10 · điền từ · ghép câu${f.gen&&f.gen[3]!=null?` · khung mức 3: ${f.gen[3]}%`:''}</span></a>
       <a class="tile" href="#quiz"><div class="ic">🎯</div><b>2. Nhận diện đề</b><span>Chọn [TOPIC] đúng · ${q.t?`đúng ${q.c}/${q.t}`:'chưa làm'}</span></a>
       <a class="tile" href="#para"><div class="ic">✍️</div><b>3. Viết đoạn văn</b><span>Part 3 · ${pa.n?`${pa.done.length} đề đã viết, tốt nhất ${pa.best}% cụm khung`:'chưa làm'}</span></a>
-      <a class="tile" href="#speak"><div class="ic">🎤</div><b>4. Nói</b><span>Part 2 · 3 phút + 2 phút · ${sp.n?`${sp.n} lần, tự đánh giá tốt nhất ${sp.best}%`:'chưa làm'}</span></a>
-      <a class="tile" href="#email"><div class="ic">✉️</div><b>5. Viết email</b><span>Part 2 · ${em.n?`${em.done.length}/${E.prompts.length} đề đã viết`:'chưa làm'}</span></a>
+      <a class="tile" href="#speak"><div class="ic">🎤</div><b>4. Nói</b><span>Part 2 · gõ bài nói · ${sp.n?`${sp.n} lần, giống mẫu tốt nhất ${sp.best}%`:'chưa làm'}</span></a>
+      <a class="tile" href="#email"><div class="ic">✉️</div><b>5. Viết email</b><span>Part 2 · khung 4 bước + 2 quy tắc · ${em.n?`${em.done.length}/${E.prompts.length} đề đã viết`:'chưa làm'}</span></a>
       <a class="tile" href="#exam"><div class="ic">📝</div><b>6. Thi thử</b><span>Email + đoạn văn + nói · ${ex.n?`đã thi ${ex.n} lần`:'chưa làm'}</span></a>
     </div>
     <p class="muted" style="font-size:15px;margin-top:20px">Tiến độ và bài viết được lưu trong trình duyệt của máy này.</p>`;
